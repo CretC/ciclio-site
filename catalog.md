@@ -52,7 +52,7 @@ Rândul de sub tipul ales, când omul adaugă o obligație.
 - **Rovinietă**: Pentru o rovinietă mai scurtă de un an, alege în Notificări → Cu cât timp înainte termene mici, potrivite cu durata cumpărată.
 - **Impozit pe mijlocul de transport**: Se plătește în două rate: 31 martie și 30 septembrie. Plata integrală până la 31 martie poate aduce o bonificație, dacă primăria o acordă.
 - **Inspecție ambarcațiune (ANR)**: Pune data următoarei inspecții din certificatul ambarcațiunii. După inspecție, adaugă data următoare.
-- **Asigurare obligatorie (PAD)**: PAD acoperă doar cutremur, alunecări de teren și inundații. Se reînnoiește la 12 luni.
+- **Asigurare obligatorie (PAD)**: PAD acoperă doar cutremur, alunecări de teren și inundații. De obicei se reînnoiește la 12 luni; contractele multianuale au prima de asigurare scadentă în fiecare an.
 - **Impozit clădire**: Se plătește în două rate: 31 martie și 30 septembrie. Plata integrală până la 31 martie poate aduce o bonificație, dacă primăria o acordă.
 - **Impozit teren**: Se plătește în două rate: 31 martie și 30 septembrie. Plata integrală până la 31 martie poate aduce o bonificație, dacă primăria o acordă.
 - **Garanție**: Garanția legală e de 2 ani de la livrare.
