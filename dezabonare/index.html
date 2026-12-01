@@ -57,6 +57,8 @@ p { margin: 12px 0 0; color: var(--muted); }
         <span data-l="en" class="for-news">Unsubscribe from Ciclio news?</span>
         <span data-l="ro" class="for-testing">Renunți la testarea Ciclio?</span>
         <span data-l="en" class="for-testing">Leave Ciclio testing?</span>
+        <span data-l="ro" class="for-pro">Nu mai vrei să fii anunțat când apare Ciclio Pro?</span>
+        <span data-l="en" class="for-pro">Don’t want to hear when Ciclio Pro is out?</span>
       </h1>
       <p>
         <span data-l="ro">Nu mai primești e-mailuri de acest fel. Dacă nu mai rămâi înscris la nimic altceva, adresa ta se șterge de tot.</span>
@@ -90,7 +92,7 @@ p { margin: 12px 0 0; color: var(--muted); }
   var root = document.documentElement;
   var q = new URLSearchParams(location.search);
   var token = q.get('t') || '';
-  var list = q.get('l') === 'testing' ? 'testing' : 'news';
+  var list = q.get('l') === 'testing' ? 'testing' : q.get('l') === 'pro' ? 'pro' : 'news';
   var $ = function (id) { return document.getElementById(id); };
 
   function setLang(lang) {
@@ -111,8 +113,11 @@ p { margin: 12px 0 0; color: var(--muted); }
   });
 
   // Only the question that matches the link's list.
-  var hide = document.querySelectorAll(list === 'news' ? '.for-testing' : '.for-news');
-  for (var i = 0; i < hide.length; i++) hide[i].remove();
+  ['news', 'testing', 'pro'].forEach(function (other) {
+    if (other === list) return;
+    var hide = document.querySelectorAll('.for-' + other);
+    for (var i = 0; i < hide.length; i++) hide[i].remove();
+  });
 
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) {
     $('ask').hidden = true;
@@ -123,6 +128,7 @@ p { margin: 12px 0 0; color: var(--muted); }
   var DONE = {
     news: { ro: 'Nu mai primești noutăți despre Ciclio.', en: 'You won’t get Ciclio news any more.' },
     testing: { ro: 'Nu mai primești e-mailuri despre testare.', en: 'You won’t get testing emails any more.' },
+    pro: { ro: 'Nu mai primești anunțul despre Ciclio Pro.', en: 'You won’t get the Ciclio Pro announcement.' },
     all: { ro: 'Adresa ta a fost ștearsă de pe toate listele Ciclio.', en: 'Your address has been removed from every Ciclio list.' }
   };
 
