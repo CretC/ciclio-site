@@ -32,17 +32,37 @@ Generat din catalog; nu edita de mână. Informații orientative, nu consultanț
 | Pașaport | Persoană | Practică recomandată | la 10 ani | 3 luni, 1 lună, 7 zile | Persoană | [1](https://legislatie.just.ro/Public/DetaliiDocument/63704) |
 | Permis de conducere | Persoană | Cerut de lege | la 10 ani | 3 luni, 1 lună, 7 zile | Persoană | [1](https://legislatie.just.ro/Public/DetaliiDocument/41006) |
 | Declarația unică | Persoană | Cerut de lege | la 1 an; data sugerată: 25 mai | 30 de zile, 7 zile, 1 zi | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/171282) |
-| Vaccin antirabic | Animale de companie | Cerut de lege | la 1 an | 14 zile, 3 zile, 1 zi | Animal de companie (Câine, Pisică, Dihor) | [1](https://legislatie.just.ro/Public/DetaliiDocument/280378) (neverificat) |
-| Vaccin polivalent | Animale de companie | Practică recomandată | la 1 an | 14 zile, 3 zile, 1 zi | Animal de companie (Câine, Pisică, Iepure) | — |
-| Deparazitare internă | Animale de companie | Practică recomandată | la 3 luni; la 6 luni la vacă / vițel | 3 zile, 1 zi | Animal de companie (Câine, Pisică, Dihor, Iepure, Cal / ponei, Vacă / vițel, Alt animal) | — |
-| Deparazitare externă | Animale de companie | Practică recomandată | la 1 lună | 3 zile, 1 zi | — | — |
-| Microcip și înregistrare | Animale de companie | Practică recomandată; cerut de lege la câine | o singură dată | 14 zile, 3 zile, 1 zi | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/32682) |
-| Pașaport UE pentru animale de companie | Animale de companie | Practică recomandată | o singură dată | 30 de zile, 7 zile | — | — |
-| Pașaport ecvin | Animale de companie | Cerut de lege | o singură dată | 30 de zile, 7 zile | — | [1](https://eur-lex.europa.eu/eli/reg_impl/2021/963/oj) |
-| Asigurare pentru animal de companie | Animale de companie | Practică recomandată | la 1 an | 30 de zile, 7 zile, 1 zi | — | — |
-| Control veterinar | Animale de companie | Practică recomandată | la 1 an | 14 zile, 3 zile, 1 zi | Animal de companie (Dihor, Hamster, Iepure, Cobai, Chinchilla, Șoarece / șobolan, Papagal, Canar, Perușă, Șarpe, Țestoasă, Șopârlă / gecko, Broască, Cal / ponei, Vacă / vițel, Alt animal) | — |
+| Vaccin antirabic | Animale | Cerut de lege | la 1 an | 14 zile, 3 zile, 1 zi | Animale (Câine, Pisică, Dihor) | [1](https://legislatie.just.ro/Public/DetaliiDocument/280378) (neverificat) |
+| Vaccin polivalent | Animale | Practică recomandată | la 1 an | 14 zile, 3 zile, 1 zi | Animale (Câine, Pisică, Iepure) | — |
+| Deparazitare internă | Animale | Practică recomandată | la 3 luni; la 6 luni la vacă / vițel | 3 zile, 1 zi | Animale (Câine, Pisică, Dihor, Iepure, Vacă / vițel, Cal / ponei, Alt animal) | — |
+| Deparazitare externă | Animale | Practică recomandată | la 1 lună | 3 zile, 1 zi | — | — |
+| Microcip și înregistrare | Animale | Practică recomandată; cerut de lege la câine | o singură dată | 14 zile, 3 zile, 1 zi | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/32682) |
+| Pașaport UE pentru animale de companie | Animale | Practică recomandată | o singură dată | 30 de zile, 7 zile | — | — |
+| Pașaport ecvin | Animale | Cerut de lege | o singură dată | 30 de zile, 7 zile | — | [1](https://eur-lex.europa.eu/eli/reg_impl/2021/963/oj) |
+| Asigurare pentru animal de companie | Animale | Practică recomandată | la 1 an | 30 de zile, 7 zile, 1 zi | — | — |
+| Control veterinar | Animale | Practică recomandată | la 1 an | 14 zile, 3 zile, 1 zi | Animale (Dihor, Hamster, Iepure, Cobai, Chinchilla, Șoarece / șobolan, Papagal, Canar, Perușă, Șarpe, Țestoasă, Șopârlă / gecko, Broască, Vacă / vițel, Bivoliță / bivol, Oaie / berbec, Capră / țap, Porc / scroafă, Cal / ponei, Măgar / măgăriță, Alt animal) | — |
+| Montă și fătare estimată | Animale | Practică recomandată | o singură dată | 14 zile, 3 zile | — | — |
+| Identificarea și înregistrarea vițelului | Animale | Cerut de lege | o singură dată | 7 zile, 2 zile | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/269896) |
 | Mentenanță | Alt bun | Personal | la 1 an | 30 de zile, 7 zile | Vehicul (ATV / quad, Bicicletă electrică, Trotinetă electrică, Barcă / ambarcațiune, Jet ski, Alt vehicul); Alt bun | — |
 | Altele | Altele | Personal | o singură dată | 30 de zile, 7 zile, 1 zi | — | — |
+
+## Date calculate din alt detaliu
+
+Data de pornire o scrie omul; aplicația propune scadența, iar omul o poate corecta.
+
+| Tip | Variantă | Pornește din | După | Interval | Notificări | Surse |
+|---|---|---|---|---|---|---|
+| Montă și fătare estimată | Vacă / vițel | Data montei sau a însămânțării | 283 de zile | 276 de zile – 290 de zile | 60 de zile, 14 zile, 3 zile | [1](https://en.wikipedia.org/wiki/List_of_mammalian_gestation_durations) [2](https://aipl.arsusda.gov/publish/jds/2009/92_2259.pdf) |
+| Montă și fătare estimată | Bivoliță / bivol | Data montei sau a însămânțării | 310 zile | 299 de zile – 340 de zile | ca tipul | [1](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/709601/1/doc123bufalos.pdf) [2](https://spasb.ro/index.php/public_html/article/download/581/535/1029) |
+| Montă și fătare estimată | Oaie / berbec | Data montei sau a însămânțării | 150 de zile | — | ca tipul | [1](https://www.msdvetmanual.com/multimedia/table/approximate-gestation-periods) |
+| Montă și fătare estimată | Capră / țap | Data montei sau a însămânțării | 150 de zile | 145 de zile – 155 de zile | 42 de zile, 14 zile, 3 zile | [1](https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-goats/pregnancy-in-goats) |
+| Montă și fătare estimată | Porc / scroafă | Data montei sau a însămânțării | 114 zile | 113 zile – 117 zile | 7 zile, 3 zile | [1](https://www.msdvetmanual.com/multimedia/table/approximate-gestation-periods) [2](https://www.extension.purdue.edu/extmedia/VA/VA-30-W.pdf) [3](https://www.nadis.org.uk/disease-a-z/pigs/farrowing-process) |
+| Montă și fătare estimată | Cal / ponei | Data montei sau a însămânțării | 11 luni | — | 42 de zile, 14 zile, 3 zile | [1](https://www.msdvetmanual.com/multimedia/table/approximate-gestation-periods) [2](https://www.msdvetmanual.com/management-and-nutrition/preventative-health-care-and-husbandry-of-horses/perinatal-mare-and-foal-care) [3](https://aaep.org/resource/tetanus-vaccination-guidelines/) [4](https://www.ranvet.com.au/vaccinating-pregnant-mares/) |
+| Montă și fătare estimată | Măgar / măgăriță | Data montei sau a însămânțării | 365 de zile | — | ca tipul | [1](https://www.msdvetmanual.com/multimedia/table/approximate-gestation-periods) |
+| Montă și fătare estimată | Câine | Data montei sau a însămânțării | 63 de zile | 58 de zile – 72 de zile | ca tipul | [1](https://www.msdvetmanual.com/multimedia/table/approximate-gestation-periods) [2](https://www.merckvetmanual.com/management-and-nutrition/management-of-reproduction-small-animals/whelping-and-queening) |
+| Montă și fătare estimată | Pisică | Data montei sau a însămânțării | 65 de zile | 64 de zile – 66 de zile | ca tipul | [1](https://www.msdvetmanual.com/multimedia/table/approximate-gestation-periods) [2](https://www.merckvetmanual.com/management-and-nutrition/management-of-reproduction-small-animals/whelping-and-queening) |
+| Identificarea și înregistrarea vițelului | Vacă / vițel | Data nașterii vițelului | 20 de zile | — | ca tipul | [1](https://legislatie.just.ro/Public/DetaliiDocument/269896) |
+| Identificarea și înregistrarea vițelului | Bivoliță / bivol | Data nașterii vițelului | 20 de zile | — | ca tipul | [1](https://legislatie.just.ro/Public/DetaliiDocument/269896) |
 
 ## Textele de ajutor din aplicație
 
@@ -61,5 +81,7 @@ Rândul de sub tipul ales, când omul adaugă o obligație.
 - **Permis de conducere**: Pentru C sau D, permisul e valabil 5 ani.
 - **Vaccin antirabic**: Vaccinarea antirabică e obligatorie la câine, pisică și dihor. Intervalul îl dă vaccinul folosit și e trecut în carnet; aplicația te anunță la 1 an.
 - **Pașaport UE pentru animale de companie**: Pașaportul nu expiră; contează data vaccinului antirabic.
+- **Montă și fătare estimată**: Data e o estimare după durata medie a speciei. Fătarea reală poate veni mai devreme sau mai târziu; la semne de naștere sau dificultăți cheamă medicul veterinar.
+- **Identificarea și înregistrarea vițelului**: Vițelul trebuie crotaliat și înregistrat în cel mult 20 de zile de la naștere și, oricum, înainte să plece din gospodărie (Norma ANSVSA, Ordinul 208/2022, art. 3). Anunță nașterea medicului veterinar împuternicit în 3 zile lucrătoare: el pune crotaliile și înregistrează vițelul.
 
 Rândurile marcate „Practică recomandată” nu sunt obligații legale; „neverificat” înseamnă că temeiul legal nu este confirmat de un om.
