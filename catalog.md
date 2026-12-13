@@ -71,7 +71,7 @@ Data de pornire o scrie omul; aplicația propune scadența, iar omul o poate cor
 
 Rândul de sub tipul ales, când omul adaugă o obligație.
 
-- **ITP**: Legea cere inspecția tehnică periodică. La mașină: prima la 3 ani, apoi la 2 ani, iar de la 12 ani în fiecare an. Alte vehicule au alt ritm. Pune data de expirare din ultima inspecție.
+- **ITP**: Legea cere inspecția tehnică periodică. La mașină: prima la 3 ani, apoi la 2 ani, iar de la 12 ani în fiecare an. Alte vehicule au alt ritm. Pune data de expirare din anexa talonului.
 - **RCA**: Legea cere RCA pentru vehiculele mai rapide de 25 km/h (sau de 14 km/h și peste 25 kg), nu și pentru biciclete electrice ori trotinete ușoare. Polița ține între 1 și 12 luni. Pune data expirării.
 - **Revizie auto**: Nu e cerută de lege. Producătorul recomandă revizia la un anumit timp sau număr de kilometri, scris în cartea de service. Pune data următoarei revizii.
 - **Rovinietă**: Legea cere rovinieta pentru drumurile naționale, plătită înainte de drum, pe 1, 10, 30, 60 de zile sau 12 luni. Pune data de expirare; pentru una scurtă alege „O singură dată”.
@@ -120,5 +120,8 @@ Rândul de sub „Scadență”, la pasul datei.
 - **ITP**: Data următoarei inspecții e scrisă de inspector în anexa talonului.
 - **RCA**: Valabilitatea e scrisă în contractul RCA, primit odată cu polița.
 - **Asigurare obligatorie (PAD)**: Ultima zi de valabilitate e înscrisă pe polița PAD.
+- **Carte de identitate**: Data expirării e scrisă pe cartea de identitate, la valabilitate.
+- **Pașaport**: Data expirării e pe pagina cu fotografia.
+- **Permis de conducere**: Data expirării e la rubrica 4b, pe fața permisului.
 
 Rândurile marcate „Practică recomandată” nu sunt obligații legale; „neverificat” înseamnă că temeiul legal nu este confirmat de un om.
