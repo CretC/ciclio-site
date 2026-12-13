@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Când expiră ITP-ul meu? — Ciclio</title>
+<meta name="description" content="Află data următorului ITP după categoria vehiculului, anul fabricației și data ultimului ITP. Regulile sunt din lege.">
+<meta name="theme-color" content="#0b0e1a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%234B61E0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='104' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M716 308A288 288 0 1 0 716 716'/%3E%3Cpath d='M392 524L488 616L664 432'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://ciclio.app/ghid/cand-expira-itp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ciclio">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:url" content="https://ciclio.app/ghid/cand-expira-itp/">
+<meta property="og:title" content="Când expiră ITP-ul meu? — Ciclio">
+<meta property="og:description" content="Află data următorului ITP după categoria vehiculului, anul fabricației și data ultimului ITP. Regulile sunt din lege.">
+<meta property="og:image" content="https://ciclio.app/img/og-ro.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../nav.css">
+<link rel="stylesheet" href="../ghid.css">
+<link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a class="brand" href="../../">
+      <svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#4B61E0"/><g fill="none" stroke="#fff" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"><path d="M716 308A288 288 0 1 0 716 716"/><path d="M392 524L488 616L664 432"/></g></svg>
+      Ciclio
+    </a>
+    <div class="menu">
+      <a href="../../">Acasă</a>
+      <a href="../../noutati/">Noutăți</a>
+      <a href="../../testeri/">Testare</a>
+      <a href="../../flote/">Flote</a>
+      <a href="../../feedback/">Feedback</a>
+    </div>
+  </nav>
+  <nav class="crumbs" aria-label="Fir de navigare"><a href="../../">Ciclio</a> › <a href="../">Ghid</a> › <span aria-current="page">Când expiră ITP-ul meu?</span></nav>
+  <main>
+<h1>Când expiră ITP-ul meu?</h1>
+<p class="lead">Află data următorului ITP după categoria vehiculului, anul fabricației și data ultimului ITP. Regulile sunt din lege.</p>
+
+<form id="itp-form" class="calc" novalidate hidden>
+  <div class="field">
+    <label for="category">Ce vehicul ai?</label>
+    <select id="category" name="category">
+      <option value="">Alege…</option>
+      <option value="autoturism">Autoturism (cel mult 8 locuri)</option>
+      <option value="duba">Dubă sau camion până la 3,5 t</option>
+      <option value="camion">Camion peste 3,5 t</option>
+      <option value="autobuz">Autobuz sau microbuz (peste 8 locuri)</option>
+      <option value="moto">Motocicletă, scuter, ATV</option>
+      <option value="rulota">Rulotă</option>
+      <option value="altul">Altceva (taxi, închiriere, școală, remorcă, alt vehicul)</option>
+    </select>
+  </div>
+  <div class="field" id="year-field" hidden>
+    <label for="year">Anul fabricației (din cartea de identitate)</label>
+    <input id="year" name="year" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="de exemplu 2015">
+    <p class="hint">Contează anul fabricației, nu data înmatriculării: un import înmatriculat în 2020 și fabricat în 2008 are deja 12 ani.</p>
+  </div>
+  <div class="field">
+    <label for="last">Data ultimului ITP</label>
+    <input id="last" name="last" type="date">
+  </div>
+  <details id="first-box">
+    <summary>Încă n-ai făcut ITP? Spune-ne data primei înmatriculări în România</summary>
+    <div class="field">
+      <label for="reg">Data primei înmatriculări în România</label>
+      <input id="reg" name="reg" type="date">
+    </div>
+    <fieldset class="field">
+      <legend>Vehiculul era nou când l-ai înmatriculat?</legend>
+      <label class="choice"><input type="radio" id="wasnew-yes" name="wasnew" value="yes"> Da</label>
+      <label class="choice"><input type="radio" name="wasnew" value="no"> Nu</label>
+    </fieldset>
+  </details>
+  <button type="submit" class="cta">Calculează</button>
+</form>
+
+<div id="result" class="result" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<section class="rules" aria-labelledby="rules-h">
+<h2 id="rules-h">Regulile după care calculăm</h2>
+<div class="tablewrap">
+<table>
+<caption class="sr">Periodicitatea ITP după categoria vehiculului</caption>
+<thead><tr><th scope="col">Vehicul</th><th scope="col">ITP periodic</th><th scope="col">Prima ITP, dacă era nou la înmatriculare</th></tr></thead>
+<tbody>
+<tr><th scope="row">Autoturism (cel mult 8 locuri)</th><td>La 2 ani; la 1 an dacă anul ITP-ului minus anul fabricației e cel puțin 12</td><td>La 3 ani de la înmatriculare</td></tr>
+<tr><th scope="row">Dubă sau camion până la 3,5 t</th><td>La 1 an</td><td>La 2 ani</td></tr>
+<tr><th scope="row">Camion peste 3,5 t</th><td>La 1 an</td><td>Nu calculăm</td></tr>
+<tr><th scope="row">Autobuz sau microbuz (peste 8 locuri)</th><td>La 6 luni</td><td>La 1 an</td></tr>
+<tr><th scope="row">Motocicletă, scuter, ATV</th><td>La 2 ani</td><td>Nu calculăm</td></tr>
+<tr><th scope="row">Rulotă</th><td>La 3 ani</td><td>Nu calculăm</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Următorul ITP se numără de la data celui precedent, nu de la data la care expira cel vechi. Un ITP făcut cu o lună mai devreme scurtează fereastra.</li>
+<li>Vechimea de 12 ani se judecă la fiecare ITP, după anul fabricației. ITP-ul care curge deja nu se scurtează.</li>
+<li>Dacă data cade într-o lună mai scurtă (de exemplu 29 februarie, 31 august), luăm ultima zi a lunii în care ajungem. Legea nu definește acest calcul; e o convenție, ca la termenele din Codul de procedură civilă.</li>
+<li>Nu calculăm: taxi, închiriere, școală de șoferi, transport alternativ, remorci, marfă periculoasă, vehicule de interes istoric, mașini și utilaje pentru lucrări, vehicule înmatriculate în afara României, vehicule second-hand la prima înmatriculare în România.</li>
+</ul>
+<p class="meta">Surse: <a href="https://legislatie.just.ro/Public/DetaliiDocument/195850" rel="noopener" target="_blank">OG 81/2000, art. 2</a> · <a href="https://rarom.ro/cs-uploads/RNTR%201.pdf" rel="noopener" target="_blank">RNTR 1, Ordinul 2.133/2005, art. 5, copia RAR</a> (consolidată până la Ordinul 77/2020). Verificat la 13 decembrie 2026. Nu am găsit modificări ulterioare; confirmarea de la RAR încă lipsește.</p>
+</section>
+
+<div class="ctabox">
+<a class="cta" href="../../testeri/">Pune data în Ciclio</a>
+<p class="ctanote">Ciclio e în testare deschisă pe Google Play: oricine intră în testare îl poate instala. Calculatorul nu salvează și nu trimite nimic.</p>
+</div>
+<section class="related">
+<h2>Citește și</h2>
+<ul>
+<li><a href="../amenda-itp-expirat/">Amendă pentru ITP expirat în 2026: ce riști</a></li>
+</ul>
+</section>
+<p class="disclaimer">Informații orientative, nu consultanță juridică. Ai găsit o greșeală? Scrie-ne la <a href="mailto:contact@ciclio.app">contact@ciclio.app</a>.</p>
+  </main>
+  <footer>
+  <div class="in">
+    <span>© 2026 Ciclio</span>
+    <a href="../../ghid/">Ghid</a>
+    <a href="../../confidentialitate/">Confidențialitate</a>
+    <a href="../../stergere-cont/">Ștergerea contului</a>
+    <a href="mailto:contact@ciclio.app">contact@ciclio.app</a>
+  </div>
+</footer>
+</div>
+<script src="calc.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
