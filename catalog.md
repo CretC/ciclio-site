@@ -22,8 +22,8 @@ Generat din catalog; nu edita de mână. Informații orientative, nu consultanț
 | Amendă | Altele | Cerut de lege | o singură dată | 10 zile, 5 zile, 2 zile | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/29779) |
 | Impozit clădire | Locuință | Cerut de lege | la 6 luni; date sugerate: 31 martie, 30 septembrie | 30 de zile, 7 zile, 1 zi | Locuință | [1](https://legislatie.just.ro/Public/DetaliiDocument/171282) |
 | Impozit teren | Locuință | Cerut de lege | la 6 luni; date sugerate: 31 martie, 30 septembrie | 30 de zile, 7 zile, 1 zi | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/171282) |
-| Revizie centrală termică | Locuință | Practică recomandată | la 1 an | 30 de zile, 7 zile, 1 zi | — | neverificat |
-| Verificare ISCIR centrală | Locuință | Cerut de lege | la 2 ani | 30 de zile, 7 zile, 1 zi | Locuință | [1](https://iscir.ro/wp-content/uploads/2011/03/A1C2C112010.pdf) (neverificat) |
+| Revizie centrală termică | Locuință | Practică recomandată | la 1 an | 30 de zile, 7 zile, 1 zi | — | — |
+| Verificare ISCIR centrală | Locuință | Cerut de lege | la 2 ani | 30 de zile, 7 zile, 1 zi | Locuință | [1](https://iscir.ro/wp-content/uploads/2011/03/A1C2C112010.pdf) |
 | Verificare instalație gaz | Locuință | Cerut de lege | la 2 ani | 30 de zile, 7 zile, 1 zi | Locuință | [1](https://legislatie.just.ro/Public/DetaliiDocumentAfis/224238) |
 | Revizie instalație gaz | Locuință | Cerut de lege | la 10 ani | 3 luni, 1 lună, 7 zile | — | [1](https://legislatie.just.ro/Public/DetaliiDocumentAfis/224238) [2](https://legislatie.just.ro/Public/DetaliiDocumentAfis/275997) |
 | Curățare coș de fum | Locuință | Cerut de lege | la 1 an; data sugerată: 1 octombrie | 30 de zile, 7 zile | — | [1](https://legislatie.just.ro/Public/FormaPrintabila/00000G0WPNK1VEXX7HS25ZKJNZ6JKSBU) |
@@ -87,8 +87,8 @@ Rândul de sub tipul ales, când omul adaugă o obligație.
 - **Amendă**: De regulă ai 15 zile de la primirea procesului-verbal ca să plătești jumătate din minimul amenzii. Pune data limită scrisă în el; dacă o pierzi, plătești mai mult.
 - **Impozit clădire**: Legea cere impozitul anual pe clădire, plătit în două rate: până la 31 martie și 30 septembrie. Plata întreagă până la 31 martie poate aduce o reducere, dacă primăria o dă.
 - **Impozit teren**: Legea cere impozitul anual pe teren, plătit în două rate: până la 31 martie și 30 septembrie. Plata întreagă până la 31 martie poate aduce o reducere, dacă primăria o dă.
-- **Revizie centrală termică**: Producătorul recomandă un service pe an: centrala merge sigur și îți păstrezi garanția. Verificarea instalației de gaz e altceva și are fișa ei. Pune data următorului service.
-- **Verificare ISCIR centrală**: De regulă, instalațiile sub presiune (cazane, centrale mari) au verificări periodice la o firmă autorizată ISCIR. Verifică dacă se aplică la a ta; data e în fișa instalației.
+- **Revizie centrală termică**: Nu e cerută de lege: o recomandă producătorul, de obicei o dată pe an, uneori ca o condiție pentru garanție. Verificarea ISCIR, la 2 ani, e separată. Pune data următorului service.
+- **Verificare ISCIR centrală**: Normele ISCIR cer verificarea centralei o dată la 2 ani, de o firmă autorizată. E altceva decât revizia anuală. Scadența următoare e trecută în livretul aparatului.
 - **Verificare instalație gaz**: Legea cere verificarea instalației de gaz cel puțin o dată la 2 ani, la o firmă autorizată ANRE, aleasă de tine. Pune data până la care e valabilă ultima verificare.
 - **Revizie instalație gaz**: Legea cere revizia instalației de gaz cel puțin o dată la 10 ani, la o firmă autorizată ANRE. În anul reviziei nu mai faci verificarea. Pune data următoarei revizii.
 - **Curățare coș de fum**: Normele de prevenire a incendiilor cer verificarea, repararea și curățarea coșului de fum cel puțin o dată pe an. Pune data când trebuie făcută din nou.
