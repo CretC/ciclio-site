@@ -39,8 +39,8 @@ Generat din catalog; nu edita de mână. Informații orientative, nu consultanț
 | Microcip și înregistrare | Animale | Practică recomandată; cerut de lege la câine | o singură dată | 14 zile, 3 zile, 1 zi | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/32682) |
 | Pașaport UE pentru animale de companie | Animale | Practică recomandată | o singură dată | 30 de zile, 7 zile | — | — |
 | Pașaport ecvin | Animale | Cerut de lege | o singură dată | 30 de zile, 7 zile | — | [1](https://eur-lex.europa.eu/eli/reg_impl/2021/963/oj) |
-| Vaccin antrax | Animale | Cerut de lege | la 1 an | 30 de zile, 7 zile | Animale (Vacă / vițel, Oaie / berbec, Capră / țap, Turmă de oi / capre) | [1](https://legislatie.just.ro/Public/DetaliiDocument/309370) [2](https://legislatie.just.ro/Public/DetaliiDocument/300283) (neverificat) |
-| Testare tuberculină | Animale | Cerut de lege | la 1 an | 30 de zile, 7 zile | Animale (Vacă / vițel) | [1](https://legislatie.just.ro/Public/DetaliiDocument/309370) [2](https://legislatie.just.ro/Public/DetaliiDocument/300283) (neverificat) |
+| Vaccin antrax | Animale | Cerut de lege | la 1 an | 30 de zile, 7 zile | Animale (Vacă / vițel, Oaie / berbec, Capră / țap, Turmă de oi / capre) | [1](https://legislatie.just.ro/Public/DetaliiDocument/309370) (neverificat) |
+| Testare tuberculină | Animale | Cerut de lege | la 1 an | 30 de zile, 7 zile | Animale (Vacă / vițel) | [1](https://legislatie.just.ro/Public/DetaliiDocument/309370) (neverificat) |
 | Tratament varrooză | Animale | Cerut de lege | la 1 an | 30 de zile, 7 zile | Animale (Stup / albine) | [1](https://www.ansvsa.ro/sanatate-bunastare-si-nutritie-animala/sanatatea-animalelor/boli-albine/) (neverificat) |
 | Asigurare pentru animal de companie | Animale | Practică recomandată | la 1 an | 30 de zile, 7 zile, 1 zi | — | — |
 | Control veterinar | Animale | Practică recomandată | la 1 an | 14 zile, 3 zile, 1 zi | Animale (Dihor, Hamster, Iepure, Cobai, Chinchilla, Șoarece / șobolan, Papagal, Canar, Perușă, Șarpe, Țestoasă, Șopârlă / gecko, Broască, Bivoliță / bivol, Porc / scroafă, Cal / ponei, Măgar / măgăriță, Alt animal) | — |
