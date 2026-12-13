@@ -113,4 +113,12 @@ Rândul de sub tipul ales, când omul adaugă o obligație.
 - **Identificarea și înregistrarea vițelului**: Vițelul se crotaliază și se înregistrează în cel mult 20 de zile de la naștere, oricum înainte să plece din gospodărie. Anunță nașterea medicului veterinar împuternicit în 3 zile lucrătoare.
 - **Mentenanță**: Un termen pe care ți-l pui tu, ca să nu uiți o lucrare care se repetă; nu vine din lege. Alegi tu cât de des se repetă.
 
+## Unde găsești data, pe document
+
+Rândul de sub „Scadență”, la pasul datei.
+
+- **ITP**: Data următoarei inspecții e scrisă de inspector în anexa talonului.
+- **RCA**: Valabilitatea e scrisă în contractul RCA, primit odată cu polița.
+- **Asigurare obligatorie (PAD)**: Ultima zi de valabilitate e înscrisă pe polița PAD.
+
 Rândurile marcate „Practică recomandată” nu sunt obligații legale; „neverificat” înseamnă că temeiul legal nu este confirmat de un om.
