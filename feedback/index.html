@@ -121,7 +121,6 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
     <div class="menu">
       <a href="../"><span data-l="ro">Acasă</span><span data-l="en">Home</span></a>
       <a href="../noutati/"><span data-l="ro">Noutăți</span><span data-l="en">What’s new</span></a>
-      <a href="../testeri/"><span data-l="ro">Testare</span><span data-l="en">Testing</span></a>
       <a href="../flote/"><span data-l="ro">Flote</span><span data-l="en">Fleets</span></a>
       <a href="../feedback/" aria-current="page">Feedback</a>
     </div>
@@ -184,10 +183,10 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
       </p>
       <div class="invite">
         <strong><span data-l="ro">Știi pe cineva care uită de ITP?</span><span data-l="en">Know someone who forgets their car inspection?</span></strong>
-        <p><span data-l="ro">Încă testăm înainte de lansare. Un tester în plus ne ajută mai mult decât orice.</span><span data-l="en">We’re still testing before launch. One more tester helps more than anything.</span></p>
+        <p><span data-l="ro">Ciclio e gratuit în Google Play. O recomandare de la tine ne ajută mai mult decât orice.</span><span data-l="en">Ciclio is free on Google Play. A word from you helps more than anything.</span></p>
         <div class="row">
-          <button type="button" class="pill" id="share"><span data-l="ro">Trimite-i invitația</span><span data-l="en">Send them the invite</span></button>
-          <a class="pill ghost" href="../testeri/"><span data-l="ro">Vezi pagina de testare</span><span data-l="en">See the testing page</span></a>
+          <button type="button" class="pill" id="share"><span data-l="ro">Trimite-i linkul</span><span data-l="en">Send them the link</span></button>
+          <a class="pill ghost" href="https://play.google.com/store/apps/details?id=app.ciclio&amp;referrer=utm_source%3Dciclio.app%26utm_medium%3Dfeedback%26utm_campaign%3Dinvitatie" rel="noopener" target="_blank"><span data-l="ro">Vezi în Google Play</span><span data-l="en">See it on Google Play</span></a>
         </div>
       </div>
     </div>
@@ -207,7 +206,7 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
   // accepts inserts only; RLS and column grants keep it unreadable.
   var ENDPOINT = 'https://hfyzmszhkmnonscrusib.supabase.co/rest/v1/feedback';
   var KEY = 'sb_publishable_atA8KKS8iy2shIDAWdEiqw_cQyfvsyR';
-  var INVITE_URL = 'https://ciclio.app/testeri/';
+  var INVITE_URL = 'https://play.google.com/store/apps/details?id=app.ciclio&referrer=utm_source%3Dciclio.app%26utm_medium%3Dfeedback%26utm_campaign%3Dinvitatie';
 
   var root = document.documentElement;
   var form = document.getElementById('form');
@@ -236,7 +235,7 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
       question: ['Ce vrei să ne spui?', 'Ce te-a încurcat?', 'Unde te-ai împotmolit?', 'Ce ar face-o mai bună?', 'Ce ți-ar plăcea în plus?', 'Ce-ți place cel mai mult?'],
       placeholder: 'Scrie liber, chiar și un cuvânt…',
       errors: { empty: 'Alege o față sau scrie câteva cuvinte.', net: 'N-a mers trimiterea. Mai încearcă o dată sau scrie-mi la contact@ciclio.app.' },
-      share: { title: 'Ciclio', text: 'Testez o aplicație care ține minte ITP-ul, RCA-ul, rovinieta și restul termenelor. Caută testeri înainte de lansare:' },
+      share: { title: 'Ciclio', text: 'Folosesc o aplicație care ține minte ITP-ul, RCA-ul, rovinieta și restul termenelor. E gratuită, fără cont:' },
       copied: 'Link copiat'
     },
     en: {
@@ -245,7 +244,7 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
       question: ['What would you like to tell us?', 'What confused you?', 'Where did you get stuck?', 'What would make it better?', 'What would you add?', 'What do you like most?'],
       placeholder: 'Write freely, even one word…',
       errors: { empty: 'Pick a face or write a few words.', net: 'Sending didn’t work. Try again, or write to contact@ciclio.app.' },
-      share: { title: 'Ciclio', text: 'I’m testing an app that remembers car inspections, insurance, road tax and every other deadline. They’re looking for testers before launch:' },
+      share: { title: 'Ciclio', text: 'I use an app that remembers car inspections, insurance, road tax and every other deadline. It’s free, no account needed:' },
       copied: 'Link copied'
     }
   };
@@ -365,7 +364,7 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
       var label = shareBtn.innerHTML;
       shareBtn.textContent = t().copied + ' ✓';
       setTimeout(function () { shareBtn.innerHTML = label; }, 2000);
-    }).catch(function () { location.href = '../testeri/'; });
+    }).catch(function () { location.href = INVITE_URL; });
   });
 
   var initial = fromLink === 'en' || fromLink === 'ro' ? fromLink
