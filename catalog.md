@@ -95,7 +95,7 @@ Rândul de sub tipul ales, când omul adaugă o obligație.
 - **Garanție**: Un termen pe care ți-l pui tu: ultima zi în care ceri remedierea. Legea dă de regulă 2 ani de la livrare; garanția scrisă pe bon poate fi mai lungă. Pune data din documente.
 - **Carte de identitate**: Legea cere act de identitate de la 14 ani. Cât ține depinde de vârstă și e scris pe el. La reînnoire, pune data de expirare de pe actul nou.
 - **Pașaport**: Nu e cerut de lege; îți trebuie ca să călătorești în afara UE. La adulți e valabil 10 ani, sub 12 ani 3 ani, între 12 și 18 ani 5 ani. La reînnoire, pune data de pe cel nou.
-- **Permis de conducere**: Legea cere permis valabil ca să conduci. Pentru mașină și moto ține 10 ani, pentru camion și autobuz 5 ani. Pune data de expirare de pe permis.
+- **Permis de conducere**: Legea cere permis valabil ca să conduci. Pentru mașină și moto ține 10 ani, pentru camion și autobuz 5 ani. Pune data de la rubrica 4b. Dacă ai și camion sau autobuz, uită-te și pe verso, la coloana 11: acolo e data fiecărei categorii.
 - **Declarația unică**: Legea cere Declarația unică celor cu anumite venituri (activități independente, chirii și altele). Se depune până la 25 mai, pentru anul trecut. Dacă nu ai asemenea venituri, nu e pentru tine.
 - **Vaccin antirabic**: Legea cere vaccinul antirabic la câine, pisică și dihor, la cel mult 12 luni de la precedentul; la alte animale nu e cerut. Pune data următoarei vaccinări din carnetul animalului.
 - **Vaccin polivalent**: Nu e cerut de lege. Protejează de boli frecvente și periculoase; medicul veterinar spune ritmul potrivit pentru specia și vârsta animalului. Pune data următoarei doze.
