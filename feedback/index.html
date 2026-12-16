@@ -372,14 +372,26 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
     : saved === 'en' || (!saved && (navigator.language || 'ro').toLowerCase().indexOf('ro') !== 0) ? 'en' : 'ro';
   setLang(initial);
 
-  // The app opens the form at #catalog ("Can’t find it? Tell us"): tick that box for the person.
-  if (location.hash === '#catalog') {
+  // The app opens the form at #catalog ("Can’t find it? Tell us") or, from a
+  // type's "Why?" card, at #catalog=<id>: tick the box for the person and, with
+  // an id, start the message with "[catalog:<id>] ". The id is only [a-z0-9_]
+  // (anything else is ignored); it goes in through .value, never as HTML, and
+  // never over a message the person already wrote. The fragment stays on the
+  // device. An older app only ever sends plain #catalog, which still works.
+  var hash = /^#catalog(?:=([a-z0-9_]{1,40}))?$/.exec(location.hash);
+  if (hash) {
     var catalogBtn = document.querySelector('#tags [data-tag="catalog"]');
     if (catalogBtn) {
       catalogBtn.setAttribute('aria-pressed', 'true');
       tags = ['catalog'];
     }
+    if (hash[1] && msg.value === '') {
+      msg.value = '[catalog:' + hash[1] + '] ';
+      count.textContent = String(msg.value.length);
+      render();
+    }
   }
+
 })();
 </script>
 </body>

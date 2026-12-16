@@ -84,6 +84,84 @@ footer { margin-top: 40px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
   </p>
 
   <div class="list">
+    <details class="rel next" open>
+      <summary>
+        <span class="dot"></span>
+        <span class="t"><strong><span data-l="ro">În lucru — următoarea versiune</span><span data-l="en">In progress — next version</span></strong>
+        <small></small></span>
+        <span class="badge"><span data-l="ro">nelansat încă</span><span data-l="en">not released yet</span></span>
+      </summary>
+      <div class="body" data-l="ro">
+      <section class="grp nou">
+        <h3>Nou</h3>
+        <ul>
+          <li><span class="zone">notificări</span> „Ascunde detaliile în notificări” (în „Ajung notificările la timp?”): ecranul blocat arată doar tipul, nu numele. Implicit oprită.</li>
+          <li><span class="zone">bunuri</span> Animale de fermă: vacă, bivoliță, oaie, capră, porc, cal, măgar, cu fătarea estimată din data montei.</li>
+          <li><span class="zone">obligații</span> „De ce?” pe fiecare obligație: de unde vine regula, sursa oficială și „Semnalează o greșeală”.</li>
+          <li><span class="zone">obligații</span> La adăugare, vezi când te anunțăm, cu cât timp înainte; același rând e pe pagina obligației, cu „Schimbă”.</li>
+          <li><span class="zone">obligații</span> La „Scadență” vezi unde găsești data pe document (ITP, RCA, PAD).</li>
+        </ul>
+      </section>
+      <section class="grp reparat">
+        <h3>Reparat</h3>
+        <ul>
+          <li>O dată adăugată într-o fișă (de pildă data montei) apare acum ca „1 ian. 2027”, nu ca „2027-01-01”.</li>
+          <li><span class="zone">obligații</span> Dacă faci mai devreme ITP-ul, verificarea de gaz sau de centrală ori un vaccin, data următoare propusă se numără din ziua aceea, nu de la scadența veche.</li>
+          <li><span class="zone">bunuri</span> Dacă ștergeai sau arhivai un bun cât aveai pe pagina lui o obligație începută și nesalvată, rămâneai pe un ecran gol.</li>
+        </ul>
+      </section>
+      <section class="grp ajustat">
+        <h3>Ajustat</h3>
+        <ul>
+          <li><span class="zone">bunuri</span> „Animal de companie” devine „Animale”; „Alt animal” și „Alt bun” deschid direct toate iconițele.</li>
+          <li><span class="zone">notificări</span> La o dată estimată, notificarea spune „Data estimată: în 14 zile, pe 12 martie 2027”, nu „Expiră”.</li>
+          <li><span class="zone">setări</span> „Notificări” spune acum că alegi cât de devreme, pe tip de obligație; la fel și prima pagină de prezentare.</li>
+        </ul>
+      </section>
+      <section class="grp catalog">
+        <h3>Catalog</h3>
+        <ul>
+          <li><span class="zone">catalog</span> Montă și fătare estimată pentru 9 specii, cu praguri pe specie; identificarea și înregistrarea vițelului în 20 de zile.</li>
+          <li><span class="zone">obligații</span> Texte noi la „De ce?” pentru toate tipurile și corecturi: stingătorul și trusa nu se cer la tractor, RCA nu se cere la bicicleta electrică și trotinetă, antirabicul doar la câine, pisică și dihor, microcipul și la cal; antraxul, varooza și revizia centralei apar ca „Recomandat · încă verificăm”.</li>
+        </ul>
+      </section>
+      </div>
+      <div class="body" data-l="en">
+      <section class="grp nou">
+        <h3>New</h3>
+        <ul>
+          <li><span class="zone">notifications</span> "Hide details in notifications" (in "Do notifications arrive on time?"): the lock screen shows only the kind, not the name. Off by default.</li>
+          <li><span class="zone">assets</span> Farm animals: cow, buffalo, sheep, goat, pig, horse, donkey, with the expected birth worked out from the mating date.</li>
+          <li><span class="zone">obligations</span> “Why?” on every obligation: where the rule comes from, the official source and “Report a mistake”.</li>
+          <li><span class="zone">obligations</span> When adding, see when we'll remind you and how early; the same row is on the obligation's page, with "Change".</li>
+          <li><span class="zone">obligations</span> "Due date" now says where to find the date on the document (ITP, RCA, PAD).</li>
+        </ul>
+      </section>
+      <section class="grp reparat">
+        <h3>Fixed</h3>
+        <ul>
+          <li>A date added to a record (for example the mating date) now shows as "1 Jan 2027", not "2027-01-01".</li>
+          <li><span class="zone">obligations</span> If you do the ITP, a gas or boiler check or a vaccine early, the next proposed date counts from that day, not from the old due date.</li>
+          <li>Deleting or archiving an asset while an unsaved obligation was open on its page left you on an empty screen.</li>
+        </ul>
+      </section>
+      <section class="grp ajustat">
+        <h3>Improved</h3>
+        <ul>
+          <li><span class="zone">assets</span> "Pet" is now "Animals"; "Other animal" and "Other item" open all the icons directly.</li>
+          <li><span class="zone">notifications</span> For an estimated date the reminder says "Estimated date: in 14 days, 12 March 2027", not "Expires".</li>
+          <li><span class="zone">settings</span> "Notifications" now says you pick how early, per obligation type; so does the intro page.</li>
+        </ul>
+      </section>
+      <section class="grp catalog">
+        <h3>Catalog</h3>
+        <ul>
+          <li><span class="zone">catalog</span> Mating and expected birth for 9 species, with reminders per species; calf identification and registration within 20 days.</li>
+          <li>New "Why?" texts for every type, with corrections: extinguisher and first-aid kit are not required on a tractor, RCA not on an e-bike or scooter, rabies only for dogs, cats and ferrets, microchip for horses too; anthrax, varroa and the boiler service now show as "Recommended · still being checked".</li>
+        </ul>
+      </section>
+      </div>
+    </details>
     <details class="rel release" open>
       <summary>
         <span class="dot"></span>
@@ -174,7 +252,7 @@ footer { margin-top: 40px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
       
       </div>
     </details>
-    <details class="rel ota" open>
+    <details class="rel ota">
       <summary>
         <span class="dot"></span>
         <span class="t"><strong><span data-l="ro">Actualizare automată</span><span data-l="en">Automatic update</span></strong>
