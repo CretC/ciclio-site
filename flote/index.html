@@ -150,23 +150,23 @@ h1 { margin: 9vh 0 0; font-size: clamp(34px, 7vw, 54px); line-height: 1.05; font
 .card h2 { margin: 0; font-size: 19px; letter-spacing: -0.2px; }
 .badge { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: var(--c); border: 1px solid currentColor; transition: color 0.3s ease; }
 label { display: block; margin: 18px 0 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
-label small { font-weight: 500; opacity: 0.75; }
+label small { font-weight: 500; }
 input[type="email"], input[type="text"] {
   width: 100%;
   font: inherit;
   font-size: 16px;
   color: var(--fg);
   background: var(--field);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: 12px;
   padding: 13px 14px;
-  outline: none;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 input::placeholder { color: var(--hint); }
 input:focus { border-color: var(--accent-soft); background: var(--field); }
-select { width: 100%; font: inherit; font-size: 16px; color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; outline: none; }
+select { width: 100%; font: inherit; font-size: 16px; color: var(--fg); background: var(--field); border: 1px solid var(--field-line); border-radius: 12px; padding: 13px 14px; }
 select:focus { border-color: var(--accent-soft); }
+input[aria-invalid="true"] { border-color: var(--error); }
 .list { margin: 22px 0 0; padding-left: 20px; color: var(--muted); }
 .list li { margin: 6px 0; }
 .list strong { color: var(--fg); }
@@ -196,16 +196,16 @@ select:focus { border-color: var(--accent-soft); }
   
 }
 .send:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
-.fine { margin: 12px 0 0; font-size: 13px; color: var(--muted); opacity: 0.85; }
+.fine { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 .error { margin: 12px 0 0; font-size: 14px; color: var(--error); }
-.error[hidden] { display: none; }
+.error:empty { margin: 0; }
 
 /* Sent: the card collapses into a chip, like a renewed deadline. */
 .done { display: none; margin-top: 32px; text-align: center; }
 .sent form { display: none; }
 .sent .done { display: block; animation: rise 0.6s cubic-bezier(.2, .8, .2, 1); }
 .done .chip { position: static; display: inline-block; animation: none; font-size: 17px; padding: 12px 20px; --c: var(--green); border-color: rgba(47, 174, 116, 0.5);  }
-.done .chip span { opacity: 0.75; font-weight: 600; }
+.done .chip span { font-weight: 600; }
 .done p { margin: 16px auto 0; max-width: 440px; color: var(--muted); }
 .join { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
 .joinBtn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent, #4B61E0); color: #fff; font-weight: 700; text-decoration: none; }
@@ -239,6 +239,7 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
     </div>
   </nav>
 
+  <main>
   <h1>
     <span>Ciclio pentru flote.</span>
     
@@ -299,7 +300,7 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
       <button class="send" type="submit" id="send">
         <span>Mă înscriu pe listă</span>
       </button>
-      <p class="error" id="error" hidden></p>
+      <p class="error" id="error" role="alert"></p>
       <p class="fine">
         <span>Operator: Cret Catalin Flaviu, contact@ciclio.app. Păstrăm doar ce vezi aici, plus limba paginii și data înscrierii, cel mult 24 de luni, și folosim datele doar ca să te contactăm despre flote. Datele stau în UE (Supabase, Frankfurt) și nu sunt publice. Îți poți retrage acordul și poți cere ștergerea oricând, cu un e-mail. <a href="../confidentialitate/#flote">Toate detaliile și drepturile tale</a>.</span>
         
@@ -314,6 +315,7 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
       </p>
     </div>
   </div>
+  </main>
 
   <footer>
     <span>© 2026 Ciclio</span>
@@ -346,7 +348,12 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
     en: { email: 'That address doesn’t look complete. Give it another look.', consent: 'Without your consent to be contacted we can’t sign you up. Tick the box.', net: 'Couldn’t send yet (the list may not be open). Nothing was lost: try again later or write to contact@ciclio.app.' }
   };
   // Language is fixed by the page (/flote/ is Romanian, /en/flote/ is English).
-  try { localStorage.setItem('lang', root.lang); } catch (e) { /* storage blocked */ }
+  // The language is remembered only when the visitor picks one.
+  document.querySelector('.langs').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    try { localStorage.setItem('lang', a.lang); } catch (err) { /* storage blocked */ }
+  });
 
   // The card's dot and badge follow the address: amber until it looks
   // complete, green when it's ready to send.
@@ -359,19 +366,27 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
       ? '<span data-l="ro">gata de trimis</span><span data-l="en">ready to send</span>'
       : '<span data-l="ro">te așteptăm</span><span data-l="en">waiting for you</span>';
   }
-  email.addEventListener('input', function () { refresh(); errorBox.hidden = true; });
+  function clearError() {
+    errorBox.textContent = '';
+    email.removeAttribute('aria-invalid');
+    consent.removeAttribute('aria-invalid');
+  }
+  email.addEventListener('input', function () { refresh(); clearError(); });
+  consent.addEventListener('change', clearError);
 
   function done() { box.classList.add('sent'); }
 
   function showError(kind) {
     errorBox.textContent = ERRORS[root.lang === 'en' ? 'en' : 'ro'][kind];
-    errorBox.hidden = false;
+    var field = kind === 'email' ? email : kind === 'consent' ? consent : null;
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var address = email.value.trim();
-    if (!VALID.test(address)) { showError('email'); email.focus(); return; }
+    clearError();
+    if (!VALID.test(address)) { showError('email'); return; }
     if (!consent.checked) { showError('consent'); return; }
     // Bots fill the hidden field; pretend it worked and send nothing.
     if (trap.value) { done(); return; }

@@ -3,19 +3,20 @@
    from inside their narrow .wrap. */
 @font-face { font-family: Gabarito; src: url(fonts/gabarito-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
 @font-face { font-family: Gabarito; src: url(fonts/gabarito-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
-:root { --band: #4b61e0; --band-deep: #3a4dc4; --text2: #3a4266; --field: #fff; --tint: #e3e7fb; --tint-line: #c3cbf5; --hint: #767d9c; --error: #b32626; --answer-key: #3a4dc4; }
+:root { --band: #4b61e0; --band-deep: #3a4dc4; --text2: #3a4266; --field: #fff; --tint: #e3e7fb; --tint-line: #c3cbf5; --hint: #6b7291; --field-line: #7b83a8; --error: #b32626; --answer-key: #3a4dc4; }
 /* Dark, when the phone or the computer is on dark. `html:root` outweighs the light `:root` each page
    sets for itself, so this is the only place with dark colours (the home page has its own, home.css). */
 @media (prefers-color-scheme: dark) {
   html:root {
     --bg: #0e1228; --fg: #eceffc; --text2: #ccd2ee; --muted: #a3abcf; --card: #1a2042; --field: #11162f; --line: #343c69;
-    --accent-soft: #a9b5ff; --tint: #222a57; --tint-line: #45509a; --hint: #8790b8; --error: #ff9a9a; --answer-key: #a9b5ff;
+    --accent-soft: #a9b5ff; --tint: #222a57; --tint-line: #45509a; --hint: #8790b8; --field-line: #6b74a8; --error: #ff9a9a; --answer-key: #a9b5ff;
     --red: #ff9a9a; --amber: #f2bd62; --green: #6fd3a4; --blue: #a9b5ff;
     --band: #3444ad; --band-deep: #28368e;
     color-scheme: dark;
   }
 }
 body { overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
 .wrap h1, .wrap h2, .brand { font-family: Gabarito, system-ui, sans-serif; }
 .wrap .top {
   margin: calc(-1 * max(20px, env(safe-area-inset-top))) calc(50% - 50vw) 0;
