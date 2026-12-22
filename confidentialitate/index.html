@@ -20,7 +20,7 @@
 
 <article id="ro">
 <h1>Politica de confidențialitate — Ciclio</h1>
-<p class="meta">Ultima actualizare: 12 decembrie 2026</p>
+<p class="meta">Ultima actualizare: 22 decembrie 2026</p>
 
 <p><strong>Pe scurt:</strong> fără cont, datele tale nu pleacă de pe telefon; aplicația verifică doar dacă are o actualizare. Singura excepție: dacă ceri să fii anunțat când apare Ciclio Pro, trimitem adresa ta de e-mail (§5e); altfel, nimic.
 Dacă folosești completarea din poză, componentele Google care citesc documentul trimit lui Google date tehnice despre funcționarea lor, nu poza și nici textul (§1).
@@ -34,7 +34,7 @@ contact: <a href="mailto:contact@ciclio.app">contact@ciclio.app</a>.</p>
 
 <h2>1. Folosire fără cont (implicit)</h2>
 <ul>
-<li>Obligațiile, datele, detaliile, pozele atașate și setările stau
+<li>Obligațiile, datele, detaliile, pozele și fișierele PDF atașate și setările stau
 <strong>doar pe telefonul tău</strong>, într-o bază de date locală.</li>
 <li>Aplicația nu trimite datele tale (obligații, bunuri, detalii, poze) către niciun server și nu cere înregistrare. Singura excepție: dacă ceri să fii anunțat când apare Ciclio Pro, trimitem adresa ta de e-mail (§5e); altfel, nimic.</li>
 <li><strong>Actualizări:</strong> la pornire, aplicația întreabă serviciul de actualizări Expo (EAS Update, operat de 650 Industries, Inc., SUA) dacă există o versiune nouă. Cererea conține un identificator aleator al instalării, generat de aplicație, versiunea aplicației și platforma (Android); ca la orice cerere web, furnizorul vede și adresa IP. Nu conține nimic despre tine sau despre obligațiile tale. Temeiul: interesul legitim de a-ți livra reparații; transferul în SUA se face pe baza clauzelor contractuale standard ale furnizorului.</li>
@@ -53,7 +53,7 @@ marcă, an, serie de șasiu, număr de microcip, data nașterii), obligațiile (
 de ex. numărul de înmatriculare sau adresa —, scadență, recurență, notițe,
 stare), detaliile adăugate (de ex. asigurător, număr de poliță, cost),
 pragurile de notificare și preferințele (limbă, temă, ora notificărilor).</li>
-<li><strong>Ce NU se sincronizează:</strong> pozele atașate, istoricul
+<li><strong>Ce NU se sincronizează:</strong> pozele și fișierele PDF atașate, istoricul
 notificărilor, starea permisiunilor; numerele de 13 cifre care arată a CNP, oriunde sunt scrise (detalii, etichete, nume, subiect, notițe, identificatorul bunului): pe server și pe celelalte telefoane apar ca 🔒 sau mascate; și valoarea detaliilor „Serie și număr” (buletin), „Număr” (pașaport) și „Nr. document” („Altele”), care rămân pe telefonul pe care le-ai scris. Recunoașterea se face după forma numărului: un CNP cu cifra de control greșită, cu separatori mai lungi de 3 caractere sau cu litere între grupurile de cifre, ori lipit de alte cifre (în afară de rândul din zona citibilă automat a pașaportului) nu e recunoscut; la fel, un rând din zona citibilă scris cu litere mici sau cu spații nu e recunoscut. Ce nu e recunoscut se copiază ca orice text; la fel, seria și numărul unui act scrise în alt loc (nume, notițe, alt detaliu). Uneori, un alt număr de 13 cifre (de ex. un cod de bare) e luat drept CNP și rămâne și el pe telefon. Regula se aplică de la actualizarea aplicației din 24 octombrie 2026 (în Setări: versiunea 1.2.0 actualizată pe 24 octombrie 2026 sau mai nouă); o versiune mai veche a aplicației, pe oricare telefon al contului, le copiază în continuare. Ce s-a copiat pe server înainte rămâne acolo până la ștergerea pe care o anunțăm separat; „Șterge contul” le șterge oricând (copiile de siguranță ale furnizorului: §5).</li>
 <li><strong>Date despre alte persoane:</strong> dacă scrii date despre altcineva (de ex. numele unui membru al familiei, mașina sau locuința lui), cu cont ele se copiază pe server ca ale tale, doar pentru sincronizarea ta, și se șterg odată cu contul. CNP-urile și numerele actelor nu se copiază (mai sus). Persoana respectivă ne poate scrie la contact@ciclio.app pentru drepturile ei (art. 15–21 RGPD).</li>
 <li><strong>Unde:</strong> la furnizorul nostru de infrastructură, Supabase,
@@ -79,6 +79,10 @@ o reinstalare (temei: executarea serviciului pe care l-ai cerut).</li>
 <li><strong>Cameră / poze</strong> — doar când atașezi o poză unei obligații;
 poza se copiază în spațiul aplicației, pe telefon. Pentru completarea din poză, camera e deschisă de Google
 Play services. Aplicația nu cere permisiunea pentru cameră.</li>
+<li><strong>Fișiere PDF</strong> — doar când atașezi un PDF unei obligații: îl alegi din selectorul de fișiere
+al telefonului, se copiază în spațiul aplicației, pe telefon, și se deschide cu aplicația de PDF aleasă de tine.
+Ciclio nu trimite PDF-ul nicăieri; aplicația cu care îl deschizi îl citește pe cont propriu și are propria politică de confidențialitate.
+Aplicația nu cere nicio permisiune pentru asta.</li>
 <li><strong>Calendar</strong> — doar când apeși „Adaugă în calendar”; aplicația
 află lista calendarelor tale ca să aleagă unde scrie, apoi scrie un eveniment.
 Nu citește evenimentele existente și nu trimite nimic de pe telefon.</li>
@@ -98,9 +102,9 @@ furnizorului expiră în cel mult 30 de zile. Fără acces la telefon: vezi
 <li>Android își poate face propria copie de rezervă a datelor aplicației în
 contul tău Google (Android Auto Backup) — mecanism controlat de tine, din
 setările Google; noi nu avem acces la el. Copia include obligațiile și
-setările, dar nu și pozele atașate și nici sesiunea de cont (te reconectezi
+setările, dar nu și pozele și fișierele PDF atașate și nici sesiunea de cont (te reconectezi
 după restaurare). La mutarea directă pe un telefon nou cu Android 12 sau mai nou (cablu sau Wi-Fi),
-pozele se mută și ele.</li>
+pozele și fișierele PDF se mută și ele.</li>
 </ul>
 
 <h2 id="testeri">5a. Testare și noutăți (ciclio.app/testeri)</h2>
@@ -244,7 +248,7 @@ ca o funcție nouă care o atinge să devină disponibilă.</p>
 
 <article id="en">
 <h1>Privacy policy — Ciclio</h1>
-<p class="meta">Last updated: 12 December 2026</p>
+<p class="meta">Last updated: 22 December 2026</p>
 
 <p><strong>In short:</strong> without an account, your data never leaves your phone; the app only checks whether an update is available. The one exception: if you ask to be told when Ciclio Pro is out, we send your email address (§5e); otherwise, nothing.
 If you use fill-in from a photo, the Google components that read the document send Google technical data about how they work, never the photo or the text (§1).
@@ -258,7 +262,7 @@ contact: <a href="mailto:contact@ciclio.app">contact@ciclio.app</a>.</p>
 
 <h2>1. Using the app without an account (default)</h2>
 <ul>
-<li>Obligations, dates, details, attached photos and settings are stored
+<li>Obligations, dates, details, attached photos, PDF files and settings are stored
 <strong>only on your phone</strong>, in a local database.</li>
 <li>The app does not send your data (obligations, assets, details, photos) to any server and does not ask you to register. The one exception: if you ask to be told when Ciclio Pro is out, we send your email address (§5e); otherwise, nothing.</li>
 <li><strong>Updates:</strong> on start, the app asks the Expo update service (EAS Update, run by 650 Industries, Inc., USA) whether a new version exists. The request carries a random installation identifier generated by the app, the app version and the platform (Android); as with any web request, the provider also sees the IP address. Nothing about you or your obligations. Legal basis: legitimate interest in delivering fixes; the transfer to the USA relies on the provider’s standard contractual clauses.</li>
@@ -276,7 +280,7 @@ number or address, the details you add — e.g. make, year, VIN, microchip numbe
 number or address —, due date, recurrence, notes, status), the details you add
 (e.g. insurer, policy number, cost), notification lead times and preferences
 (language, theme, notification time).</li>
-<li><strong>What does NOT sync:</strong> attached photos, notification history,
+<li><strong>What does NOT sync:</strong> attached photos and PDF files, notification history,
 permission state; 13-digit numbers that look like a Romanian personal numeric code (CNP), wherever they are written (details, labels, name, subject, notes, an asset’s identifier): on the server and on your other phones they show as 🔒 or masked; and the value of the details “Series and number” (ID card), “Number” (passport) and “Document no.” (“Other”), which stay on the phone you typed them on. Recognition is by the number’s shape: a CNP with a wrong check digit, with separators longer than 3 characters or letters between digit groups, or stuck to other digits (except the passport’s machine-readable line) is not recognised; likewise a machine-readable line typed in lowercase or with spaces is not recognised. Such text is copied like any text; the same goes for an ID document’s series and number written elsewhere (name, notes, another detail). Sometimes another 13-digit number (e.g. a barcode) is taken for a CNP and also stays on the phone. This applies from the app update of 24 October 2026 (in Settings: version 1.2.0 updated on 24 October 2026 or later); an older version of the app, on any phone of the account, still copies them. What was copied to the server before stays there until the deletion we will announce separately; “Delete account” removes it at any time (the provider’s backups: §5).</li>
 <li><strong>Data about other people:</strong> if you enter data about someone else (e.g. a family member’s name, car or home), with an account it is copied to the server as yours, only for your sync, and deleted with your account. CNPs and ID document numbers are not copied (above). That person can write to contact@ciclio.app to exercise their rights (GDPR Art. 15–21).</li>
 <li><strong>Where:</strong> with our infrastructure provider, Supabase, in the
@@ -302,6 +306,10 @@ reinstalling (legal basis: performing the service you asked for).</li>
 <li><strong>Camera / photos</strong> — only when you attach a photo; it is copied
 into the app's own storage on the phone. For fill-in from a photo, the camera is opened by Google
 Play services; the app does not ask for camera permission.</li>
+<li><strong>PDF files</strong> — only when you attach a PDF to an obligation: you pick it in the phone's
+file picker, it is copied into the app's own storage on the phone, and it opens in the PDF app you choose.
+Ciclio sends the PDF nowhere; the app you open it with reads it on its own and has its own privacy policy.
+The app asks for no permission for this.</li>
 <li><strong>Calendar</strong> — only when you tap "Add to calendar"; the app looks
 up the list of your calendars to choose where to write, then writes one event. It
 does not read existing events and sends nothing off the phone.</li>
@@ -320,9 +328,9 @@ cloud data". Deletion is immediate; the provider's automatic backups expire with
 deletion page</a>.</li>
 <li>Android may back up the app's data to your own Google account (Android Auto
 Backup) — controlled by you in your Google settings; we have no access to it.
-The copy includes your obligations and settings, but not attached photos or
+The copy includes your obligations and settings, but not attached photos and PDF files or
 the account session (you sign in again after a restore). When you move directly
-to a new phone running Android 12 or later (cable or Wi-Fi), photos are moved too.</li>
+to a new phone running Android 12 or later (cable or Wi-Fi), photos and PDF files are moved too.</li>
 </ul>
 
 <h2 id="testers">5a. Testing and news (ciclio.app/testeri)</h2>
