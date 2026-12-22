@@ -41,6 +41,6 @@ Aplicația se instalează direct din Google Play (testare deschisă, acces antic
 - Nu e disponibilă pe iPhone deocamdată. / Not available on iPhone for now.
 
 ## Datele / Your data
-- Datele stau pe telefonul tău. Fără cont, aplicația nu trimite nimic pe niciun server. / Data stays on your phone. Without an account the app sends nothing to any server.
+- Datele stau pe telefonul tău. Fără cont, obligațiile, pozele și detaliile tale nu ajung la noi. / Data stays on your phone. Without an account, your obligations, photos and details never reach us.
 - Contul este opțional și sincronizează doar datele proprii, ca să le ai și pe alt telefon; se poate șterge oricând din aplicație. / The account is optional, syncs only your own data to a second phone, and can be deleted any time from the app.
 - Contact: contact@ciclio.app

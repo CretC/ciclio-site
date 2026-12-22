@@ -5,7 +5,12 @@
   'use strict';
   var data = JSON.parse(document.getElementById('wheelData').textContent);
   var ro = document.documentElement.lang === 'ro';
-  try { localStorage.setItem('lang', ro ? 'ro' : 'en'); } catch (e) { /* storage blocked */ }
+  // The language is remembered only when the visitor picks one.
+  document.querySelector('.langs').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    try { localStorage.setItem('lang', a.lang); } catch (err) { /* storage blocked */ }
+  });
   var year = document.getElementById('year');
   var wheel = document.getElementById('wheel');
   var notes = document.getElementById('notes');
