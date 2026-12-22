@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ciclio — spune-ne ce crezi</title>
 <meta name="description" content="Două rânduri despre Ciclio: ce merge, ce te încurcă, ce-ți lipsește. Anonim.">
-<meta name="theme-color" content="#4b61e0">
+<meta name="theme-color" content="#4b61e0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3444ad" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%234B61E0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='104' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M716 308A288 288 0 1 0 716 716'/%3E%3Cpath d='M392 524L488 616L664 432'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="../nav.css">
@@ -36,12 +37,12 @@ html:not([lang="ro"]) [data-l="ro"], html:not([lang="en"]) [data-l="en"] { displ
 .langs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 
 h1 { margin: 8vh 0 0; font-size: clamp(32px, 6.5vw, 50px); line-height: 1.06; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
-.lead { margin: 14px 0 0; font-size: 18px; color: #3a4266; text-wrap: pretty; }
+.lead { margin: 14px 0 0; font-size: 18px; color: var(--text2); text-wrap: pretty; }
 
 .card {
   --c: var(--accent-soft);
   margin-top: 30px; padding: 22px; border-radius: 22px;
-  background: #eef0fb; border: 1px solid var(--line);
+  background: var(--card); border: 1px solid var(--line);
   
   transition: box-shadow 0.3s ease;
 }
@@ -57,13 +58,13 @@ h1 { margin: 8vh 0 0; font-size: clamp(32px, 6.5vw, 50px); line-height: 1.06; fo
 .faces button {
   font: inherit; font-size: clamp(26px, 8vw, 34px); line-height: 1;
   padding: 12px 0 10px; border-radius: 16px; cursor: pointer;
-  background: #fff; border: 1px solid var(--line);
+  background: var(--field); border: 1px solid var(--line);
   filter: grayscale(0.85); opacity: 0.7;
   transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
 }
 .faces button small { display: block; margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
 .faces button:hover { filter: none; opacity: 1; transform: translateY(-2px); }
-.faces button[aria-checked="true"] { filter: none; opacity: 1; border-color: var(--c); background: #fff; transform: scale(1.06); }
+.faces button[aria-checked="true"] { filter: none; opacity: 1; border-color: var(--c); background: var(--field); transform: scale(1.06); }
 .faces button:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
 
 label { display: block; margin: 20px 0 8px; font-size: 15px; font-weight: 700; }
@@ -77,11 +78,11 @@ label { display: block; margin: 20px 0 8px; font-size: 15px; font-weight: 700; }
 textarea {
   width: 100%; min-height: 120px; resize: vertical;
   font: inherit; font-size: 16px; color: var(--fg);
-  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--field); border: 1px solid var(--line); border-radius: 14px;
   padding: 13px 14px; outline: none;
 }
-textarea:focus { border-color: var(--accent-soft); background: #fff; }
-textarea::placeholder { color: #767d9c; }
+textarea:focus { border-color: var(--accent-soft); background: var(--field); }
+textarea::placeholder { color: var(--hint); }
 .count { margin: 4px 2px 0; text-align: right; font-size: 12px; color: var(--muted); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .send {
@@ -91,13 +92,13 @@ textarea::placeholder { color: #767d9c; }
 }
 .send:disabled { opacity: 0.5; cursor: default; box-shadow: none; }
 .fine { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
-.error { margin: 12px 0 0; font-size: 14px; color: #b32626; }
+.error { margin: 12px 0 0; font-size: 14px; color: var(--error); }
 .error[hidden] { display: none; }
 
 .done { display: none; margin-top: 32px; text-align: center; }
 .sent form { display: none; }
 .sent .done { display: block; animation: rise 0.6s cubic-bezier(.2, .8, .2, 1); }
-.chip { display: inline-block; padding: 12px 20px; border-radius: 999px; font-size: 17px; font-weight: 700; border: 1px solid rgba(47, 174, 116, 0.5); background: #fff;  }
+.chip { display: inline-block; padding: 12px 20px; border-radius: 999px; font-size: 17px; font-weight: 700; border: 1px solid rgba(47, 174, 116, 0.5); background: var(--field);  }
 .chip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--green);  }
 .done > p { margin: 16px auto 0; max-width: 460px; color: var(--muted); }
 .invite { margin: 28px auto 0; max-width: 460px; padding: 20px; border-radius: 20px; border: 1px dashed var(--line); text-align: left; }

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ciclio pentru flote — termenele flotei, într-un singur loc</title>
 <meta name="description" content="Ciclio pentru flote: ITP, RCA, rovinietă, revizii și documentele șoferilor într-un spațiu comun, cu mai mulți dispeceri. În pregătire: înscrie-te pe lista de așteptare.">
-<meta name="theme-color" content="#4b61e0">
+<meta name="theme-color" content="#4b61e0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3444ad" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%234B61E0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='104' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M716 308A288 288 0 1 0 716 716'/%3E%3Cpath d='M392 524L488 616L664 432'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="canonical" href="https://ciclio.app/flote/">
 <link rel="alternate" hreflang="ro" href="https://ciclio.app/flote/">
@@ -101,7 +102,7 @@ html:not([lang="ro"]) [data-l="ro"], html:not([lang="en"]) [data-l="en"] { displ
   border-radius: 999px;
   font-size: 15px;
   font-weight: 700;
-  background: #fff;
+  background: var(--field);
   border: 1px solid var(--line);
 }
 .chip i, .card .dot {
@@ -123,7 +124,7 @@ html:not([lang="ro"]) [data-l="ro"], html:not([lang="en"]) [data-l="en"] { displ
 .langs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 
 h1 { margin: 9vh 0 0; font-size: clamp(34px, 7vw, 54px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
-.lead { margin: 16px 0 0; font-size: clamp(17px, 2.2vw, 19px); color: #3a4266; text-wrap: pretty; }
+.lead { margin: 16px 0 0; font-size: clamp(17px, 2.2vw, 19px); color: var(--text2); text-wrap: pretty; }
 .types { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
 .types li { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 600; color: var(--muted); }
 
@@ -138,7 +139,7 @@ h1 { margin: 9vh 0 0; font-size: clamp(34px, 7vw, 54px); line-height: 1.05; font
   margin-top: 32px;
   padding: 22px;
   border-radius: 22px;
-  background: #eef0fb;
+  background: var(--card);
   border: 1px solid var(--line);
   
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -155,26 +156,26 @@ input[type="email"], input[type="text"] {
   font: inherit;
   font-size: 16px;
   color: var(--fg);
-  background: #fff;
+  background: var(--field);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 13px 14px;
   outline: none;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
-input::placeholder { color: #767d9c; }
-input:focus { border-color: var(--accent-soft); background: #fff; }
-select { width: 100%; font: inherit; font-size: 16px; color: var(--fg); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; outline: none; }
+input::placeholder { color: var(--hint); }
+input:focus { border-color: var(--accent-soft); background: var(--field); }
+select { width: 100%; font: inherit; font-size: 16px; color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; outline: none; }
 select:focus { border-color: var(--accent-soft); }
 .list { margin: 22px 0 0; padding-left: 20px; color: var(--muted); }
 .list li { margin: 6px 0; }
 .list strong { color: var(--fg); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); }
 .seg button { font: inherit; font-size: 15px; font-weight: 700; color: var(--muted); background: none; border: 0; padding: 10px 8px; border-radius: 10px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-.note { margin: 10px 0 0; font-size: 14px; color: #8a5a00; }
+.note { margin: 10px 0 0; font-size: 14px; color: var(--amber); }
 .note[hidden] { display: none; }
 
 .consent[hidden] { display: none; }
@@ -196,7 +197,7 @@ select:focus { border-color: var(--accent-soft); }
 }
 .send:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .fine { margin: 12px 0 0; font-size: 13px; color: var(--muted); opacity: 0.85; }
-.error { margin: 12px 0 0; font-size: 14px; color: #b32626; }
+.error { margin: 12px 0 0; font-size: 14px; color: var(--error); }
 .error[hidden] { display: none; }
 
 /* Sent: the card collapses into a chip, like a renewed deadline. */

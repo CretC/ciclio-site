@@ -19,13 +19,13 @@ a { color: var(--accent-soft); }
 .crumbs span { color: var(--fg); }
 
 h1 { margin: 22px 0 0; font-size: clamp(28px, 5.5vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
-.lead { margin: 14px 0 0; font-size: 18px; color: #3a4266; }
+.lead { margin: 14px 0 0; font-size: 18px; color: var(--text2); }
 .meta { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 
-.answer { margin-top: 24px; padding: 16px 18px; border-radius: 16px; background: #e3e7fb; border: 1px solid #c3cbf5; font-size: 18px; line-height: 1.55; }
-.answer strong { color: var(--accent-soft); }
+.answer { margin-top: 24px; padding: 16px 18px; border-radius: 16px; background: var(--tint); border: 1px solid var(--tint-line); font-size: 18px; line-height: 1.55; }
+.answer strong { color: var(--answer-key); }
 
-.article { margin-top: 12px; color: #3a4266; }
+.article { margin-top: 12px; color: var(--text2); }
 .article h2 { margin: 34px 0 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; color: var(--fg); }
 .article h3 { margin: 24px 0 0; font-size: 18px; color: var(--fg); }
 .article p { margin: 12px 0 0; }
