@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ciclio pentru flote — termenele flotei, într-un singur loc</title>
 <meta name="description" content="Ciclio pentru flote: ITP, RCA, rovinietă, revizii și documentele șoferilor într-un spațiu comun, cu mai mulți dispeceri. În pregătire: înscrie-te pe lista de așteptare.">
-<meta name="theme-color" content="#0b0e1a">
+<meta name="theme-color" content="#4b61e0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%234B61E0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='104' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M716 308A288 288 0 1 0 716 716'/%3E%3Cpath d='M392 524L488 616L664 432'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="canonical" href="https://ciclio.app/flote/">
 <link rel="alternate" hreflang="ro" href="https://ciclio.app/flote/">
@@ -70,17 +70,17 @@
    and turns into a "done" chip once sent. The only request the page makes is
    the sign-up itself, to Supabase, on submit. No fonts, no analytics. */
 :root {
-  --bg: #0b0e1a;
-  --fg: #eef0fa;
-  --muted: #b3bad6;
+  --bg: #fff;
+  --fg: #161c3f;
+  --muted: #525a7d;
   --accent: #4b61e0;
-  --accent-soft: #aebaff;
-  --card: rgba(255, 255, 255, 0.05);
-  --line: rgba(255, 255, 255, 0.12);
-  --red: #e05555;
-  --amber: #d9902a;
-  --green: #2fae74;
-  color-scheme: dark;
+  --accent-soft: #4b61e0;
+  --card: #eef0fb;
+  --line: #d3d8ee;
+  --red: #c23b3b;
+  --amber: #8a5a00;
+  --green: #1b7a50;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); }
@@ -91,23 +91,18 @@ body {
   min-height: 100vh;
 }
 a { color: var(--accent-soft); }
-a:hover { color: #fff; }
+a:hover { color: var(--fg); }
 /* !important: list items and the chip list set their own display. */
 html:not([lang="ro"]) [data-l="ro"], html:not([lang="en"]) [data-l="en"] { display: none !important; }
 
-/* Background: the landing's blurred deadlines, still drifting. */
-.field { position: fixed; inset: 0; z-index: 0; pointer-events: none; filter: blur(5px); opacity: 0.4; }
-.field::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 40%, rgba(11, 14, 26, 0.75), transparent 75%); }
 .chip {
-  position: absolute;
   white-space: nowrap;
   padding: 9px 14px;
   border-radius: 999px;
   font-size: 15px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.06);
+  background: #fff;
   border: 1px solid var(--line);
-  animation: sway var(--d, 8s) ease-in-out var(--delay, 0s) infinite;
 }
 .chip i, .card .dot {
   display: inline-block;
@@ -117,12 +112,7 @@ html:not([lang="ro"]) [data-l="ro"], html:not([lang="en"]) [data-l="en"] { displ
   margin-right: 8px;
   vertical-align: 1px;
   background: var(--c);
-  box-shadow: 0 0 10px var(--c);
-}
-@keyframes sway {
-  0%, 100% { translate: 0 0; }
-  33% { translate: var(--ax) -10px; }
-  66% { translate: calc(var(--ax) * -0.6) 8px; }
+  
 }
 
 .wrap { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 56px; }
@@ -133,7 +123,7 @@ html:not([lang="ro"]) [data-l="ro"], html:not([lang="en"]) [data-l="en"] { displ
 .langs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 
 h1 { margin: 9vh 0 0; font-size: clamp(34px, 7vw, 54px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
-.lead { margin: 16px 0 0; font-size: clamp(17px, 2.2vw, 19px); color: #c7cdea; text-wrap: pretty; }
+.lead { margin: 16px 0 0; font-size: clamp(17px, 2.2vw, 19px); color: #3a4266; text-wrap: pretty; }
 .types { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
 .types li { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 600; color: var(--muted); }
 
@@ -148,11 +138,9 @@ h1 { margin: 9vh 0 0; font-size: clamp(34px, 7vw, 54px); line-height: 1.05; font
   margin-top: 32px;
   padding: 22px;
   border-radius: 22px;
-  background: rgba(20, 24, 42, 0.86);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: #eef0fb;
   border: 1px solid var(--line);
-  box-shadow: 0 24px 70px rgba(75, 97, 224, 0.22);
+  
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .card.ready { --c: var(--green); }
@@ -167,26 +155,26 @@ input[type="email"], input[type="text"] {
   font: inherit;
   font-size: 16px;
   color: var(--fg);
-  background: rgba(255, 255, 255, 0.04);
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 13px 14px;
   outline: none;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
-input::placeholder { color: rgba(179, 186, 214, 0.5); }
-input:focus { border-color: var(--accent-soft); background: rgba(75, 97, 224, 0.08); }
-select { width: 100%; font: inherit; font-size: 16px; color: var(--fg); background: #141830; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; outline: none; }
+input::placeholder { color: #767d9c; }
+input:focus { border-color: var(--accent-soft); background: #fff; }
+select { width: 100%; font: inherit; font-size: 16px; color: var(--fg); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; outline: none; }
 select:focus { border-color: var(--accent-soft); }
 .list { margin: 22px 0 0; padding-left: 20px; color: var(--muted); }
 .list li { margin: 6px 0; }
 .list strong { color: var(--fg); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
 .seg button { font: inherit; font-size: 15px; font-weight: 700; color: var(--muted); background: none; border: 0; padding: 10px 8px; border-radius: 10px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-.note { margin: 10px 0 0; font-size: 14px; color: #ffd27a; }
+.note { margin: 10px 0 0; font-size: 14px; color: #8a5a00; }
 .note[hidden] { display: none; }
 
 .consent[hidden] { display: none; }
@@ -204,24 +192,24 @@ select:focus { border-color: var(--accent-soft); }
   border-radius: 14px;
   padding: 15px 20px;
   cursor: pointer;
-  box-shadow: 0 12px 40px rgba(75, 97, 224, 0.45);
+  
 }
 .send:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
 .fine { margin: 12px 0 0; font-size: 13px; color: var(--muted); opacity: 0.85; }
-.error { margin: 12px 0 0; font-size: 14px; color: #ff9a9a; }
+.error { margin: 12px 0 0; font-size: 14px; color: #b32626; }
 .error[hidden] { display: none; }
 
 /* Sent: the card collapses into a chip, like a renewed deadline. */
 .done { display: none; margin-top: 32px; text-align: center; }
 .sent form { display: none; }
 .sent .done { display: block; animation: rise 0.6s cubic-bezier(.2, .8, .2, 1); }
-.done .chip { position: static; display: inline-block; animation: none; font-size: 17px; padding: 12px 20px; --c: var(--green); border-color: rgba(47, 174, 116, 0.5); box-shadow: 0 0 40px rgba(47, 174, 116, 0.25); }
+.done .chip { position: static; display: inline-block; animation: none; font-size: 17px; padding: 12px 20px; --c: var(--green); border-color: rgba(47, 174, 116, 0.5);  }
 .done .chip span { opacity: 0.75; font-weight: 600; }
 .done p { margin: 16px auto 0; max-width: 440px; color: var(--muted); }
 .join { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
 .joinBtn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent, #4B61E0); color: #fff; font-weight: 700; text-decoration: none; }
 .joinBtn:hover { filter: brightness(1.1); color: #fff; }
-.joinBtn.ghost { background: transparent; color: inherit; border: 1px solid rgba(255, 255, 255, 0.25); }
+.joinBtn.ghost { background: transparent; color: inherit; border: 1px solid #aab3dc; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
 
 footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
@@ -231,8 +219,6 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
 </style>
 </head>
 <body>
-
-<div class="field" id="field" aria-hidden="true"></div>
 
 <div class="wrap">
   <nav class="top">
@@ -361,31 +347,6 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
   // Language is fixed by the page (/flote/ is Romanian, /en/flote/ is English).
   try { localStorage.setItem('lang', root.lang); } catch (e) { /* storage blocked */ }
 
-  // Background deadlines, the same household as on the landing page.
-  var ITEMS = [
-    ['ITP · în 12 zile', 'Inspection · in 12 days', 'amber'],
-    ['RCA · în 3 zile', 'Car insurance · in 3 days', 'amber'],
-    ['Rovinietă · restantă', 'Road vignette · overdue', 'red'],
-    ['Revizie centrală · în 2 luni', 'Boiler service · in 2 months', 'green'],
-    ['Asigurare locuință · în 4 luni', 'Home insurance · in 4 months', 'green'],
-    ['Pașaport · în 3 luni', 'Passport · in 3 months', 'green'],
-    ['Verificare gaz · în 2 ani', 'Gas check · in 2 years', 'green'],
-    ['Garanție frigider · în 7 luni', 'Fridge warranty · in 7 months', 'green'],
-    ['Amendă · în 9 zile', 'Fine · in 9 days', 'amber'],
-    ['Buletin · în 3 ani', 'ID card · in 3 years', 'green']
-  ];
-  function renderField() {
-    var lang = root.lang === 'en' ? 1 : 0;
-    var html = '';
-    for (var i = 0; i < ITEMS.length; i++) {
-      var left = (i % 2 ? 52 : 4) + ((i * 37) % 22);
-      var top = 6 + i * 9 + ((i * 13) % 4);
-      html += '<div class="chip" style="left:' + left + '%;top:' + top + '%;--c:var(--' + ITEMS[i][2] + ');--d:' + (7 + (i % 5)) +
-        's;--delay:-' + i * 1.3 + 's;--ax:' + (i % 2 ? '' : '-') + (12 + i * 2) + 'px"><i></i>' + ITEMS[i][lang] + '</div>';
-    }
-    document.getElementById('field').innerHTML = html;
-  }
-
   // The card's dot and badge follow the address: amber until it looks
   // complete, green when it's ready to send.
   var VALID = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
@@ -443,7 +404,6 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
     });
   });
 
-  renderField();
   refresh();
 })();
 </script>

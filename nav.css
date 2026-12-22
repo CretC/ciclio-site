@@ -1,24 +1,31 @@
-/* The site menu (Noutăți · Testare · Feedback), shared by the dark pages.
-   Each page keeps its own look; this only adds the links to its .top bar.
-   On a phone the links drop to their own row under the brand. */
-.top { flex-wrap: wrap; }
-.langs { order: 3; }
-.menu { order: 2; display: flex; gap: 2px; margin-left: auto; }
-.menu a {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--muted);
-  text-decoration: none;
-  padding: 7px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
+/* The header band and type shared by every page except the home page (home.css), which keeps the
+   same look on its own. Pages set their own content styles; the band reaches the screen's edges
+   from inside their narrow .wrap. */
+@font-face { font-family: Gabarito; src: url(fonts/gabarito-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
+@font-face { font-family: Gabarito; src: url(fonts/gabarito-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+body { overflow-x: clip; }
+.wrap h1, .wrap h2, .brand { font-family: Gabarito, system-ui, sans-serif; }
+.wrap .top {
+  margin: calc(-1 * max(20px, env(safe-area-inset-top))) calc(50% - 50vw) 0;
+  padding: max(18px, env(safe-area-inset-top)) max(20px, calc((100vw - 1200px) / 2)) 18px;
+  background: #4b61e0;
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 8px 18px;
 }
-.menu a:hover { color: var(--fg); background: rgba(255, 255, 255, 0.06); }
-.menu a[aria-current="page"] { color: #fff; background: rgba(75, 97, 224, 0.4); }
-@media (max-width: 560px) {
-  .menu { order: 4; flex-basis: 100%; flex-wrap: wrap; margin: 10px 0 0; justify-content: center; gap: 6px; }
-  .menu a { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
-}
-@media (max-width: 380px) {
-  .menu a { padding: 6px 10px; font-size: 13px; }
+.top .brand { color: #fff; font-size: 25px; font-weight: 700; }
+.top .brand rect { fill: #fff; }
+.top .brand g { stroke: #4b61e0; }
+.menu { order: 2; display: flex; gap: 4px; margin-right: auto; }
+.menu a { font-size: 16px; font-weight: 600; color: #fff; text-decoration: none; padding: 9px 12px; border-radius: 10px; white-space: nowrap; }
+.menu a:hover { color: #fff; background: #3a4dc4; }
+.menu a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.top .langs { order: 3; border: 0; padding: 0; gap: 0; background: none; }
+.top .langs a, .top .langs button { font-size: 16px; font-weight: 600; color: #fff; padding: 9px 12px; border-radius: 10px; }
+.top .langs a:hover, .top .langs button:hover { background: #3a4dc4; }
+.top .langs a[aria-current="true"], .top .langs button[aria-pressed="true"] { background: #fff; color: #4b61e0; }
+.top :focus-visible { outline: 3px solid #ffcb47; outline-offset: 2px; }
+@media (max-width: 860px) {
+  .menu { order: 4; flex-basis: 100%; margin: 0 -10px; }
+  .menu a { padding: 9px 10px; }
 }
