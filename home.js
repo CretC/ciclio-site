@@ -72,11 +72,13 @@
       .sort(function (a, b) { return (b.it.due - b.lead) - (a.it.due - a.lead); }).slice(0, 3);
     live.forEach(function (x) { if (on.indexOf(x) < 0) { x.it.el.classList.add('off'); x.it.el.style.transform = ''; } });
     // Days left on the day shown, so the card always agrees with the date above it.
+    var top = 0;
     var text = on.map(function (x, i) {
       var body = (ro ? 'Expiră ' : 'Due ') + within(x.it.due - day) + (ro ? ', pe ' : ', on ') + long(dayDate(x.it.due)) + '.';
       x.it.el.querySelector('span').textContent = body;
       x.it.el.classList.remove('off');
-      x.it.el.style.transform = 'translateY(' + i * 112 + '%)';
+      x.it.el.style.transform = 'translateY(' + top + 'px)';
+      top += x.it.el.offsetHeight + 8;
       x.it.el.style.zIndex = 3 - i;
       return x.it.name + '. ' + body;
     });

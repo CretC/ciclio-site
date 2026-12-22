@@ -1,10 +1,10 @@
 /* Style for the guide pages (docs/ghid/). Hand-written, not generated.
-   Same dark theme as /noutati/; the menu comes from ../nav.css.
+   Same theme as /noutati/; the menu comes from ../nav.css.
    No external fonts, images or imports: the generator refuses any. */
 :root {
-  --bg: #0b0e1a; --fg: #eef0fa; --muted: #b3bad6; --accent: #4b61e0; --accent-soft: #aebaff;
-  --card: rgba(255, 255, 255, 0.05); --line: rgba(255, 255, 255, 0.12);
-  color-scheme: dark;
+  --bg: #fff; --fg: #161c3f; --muted: #525a7d; --accent: #4b61e0; --accent-soft: #4b61e0;
+  --card: #eef0fb; --line: #d3d8ee;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); }
@@ -19,13 +19,13 @@ a { color: var(--accent-soft); }
 .crumbs span { color: var(--fg); }
 
 h1 { margin: 22px 0 0; font-size: clamp(28px, 5.5vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
-.lead { margin: 14px 0 0; font-size: 18px; color: #c7cdea; }
+.lead { margin: 14px 0 0; font-size: 18px; color: #3a4266; }
 .meta { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 
-.answer { margin-top: 24px; padding: 16px 18px; border-radius: 16px; background: rgba(75, 97, 224, 0.16); border: 1px solid rgba(174, 186, 255, 0.35); font-size: 18px; line-height: 1.55; }
+.answer { margin-top: 24px; padding: 16px 18px; border-radius: 16px; background: #e3e7fb; border: 1px solid #c3cbf5; font-size: 18px; line-height: 1.55; }
 .answer strong { color: var(--accent-soft); }
 
-.article { margin-top: 12px; color: #dde1f4; }
+.article { margin-top: 12px; color: #3a4266; }
 .article h2 { margin: 34px 0 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; color: var(--fg); }
 .article h3 { margin: 24px 0 0; font-size: 18px; color: var(--fg); }
 .article p { margin: 12px 0 0; }
@@ -39,7 +39,7 @@ h1 { margin: 22px 0 0; font-size: clamp(28px, 5.5vw, 42px); line-height: 1.12; f
 .inapp .help { color: var(--muted); font-size: 15px; }
 
 .ctabox { margin-top: 28px; text-align: center; }
-.cta { display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 12px 40px rgba(75, 97, 224, 0.45); text-align: center; }
+.cta { display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;  text-align: center; }
 .cta:hover { color: #fff; filter: brightness(1.1); }
 .cta:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
 .ctanote { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
