@@ -3,10 +3,10 @@
 .field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; }
 .field label, .field legend { font-weight: 700; padding: 0; }
 .calc select, .calc input[type="text"], .calc input[type="date"] {
-  font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line);
+  font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--field-line);
   border-radius: 12px; padding: 12px 14px; min-height: 48px; width: 100%;
 }
-.calc :focus-visible, .calc summary:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+.calc :focus-visible, .calc summary:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
 .field[aria-invalid="true"] input, input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--error); }
 .hint { margin: 0; font-size: 14px; color: var(--muted); }
 .choice { display: inline-flex; align-items: center; gap: 8px; margin-right: 20px; min-height: 44px; font-weight: 400 !important; }
