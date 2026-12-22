@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ciclio — ce e nou</title>
 <meta name="description" content="Tot ce s-a schimbat în Ciclio, versiune cu versiune.">
-<meta name="theme-color" content="#4b61e0">
+<meta name="theme-color" content="#4b61e0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3444ad" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%234B61E0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='104' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M716 308A288 288 0 1 0 716 716'/%3E%3Cpath d='M392 524L488 616L664 432'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="../nav.css">
 <style>
@@ -28,12 +29,12 @@ html:not([lang="ro"]) [data-l="ro"], html:not([lang="en"]) [data-l="en"] { displ
 .langs button { font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); background: none; border: 0; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
 .langs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 h1 { margin: 8vh 0 0; font-size: clamp(32px, 6vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
-.lead { margin: 14px 0 0; font-size: 18px; color: #3a4266; }
+.lead { margin: 14px 0 0; font-size: 18px; color: var(--text2); }
 .list { margin-top: 32px; display: grid; gap: 12px; }
 .rel { --c: var(--green); border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
 .rel.next { --c: var(--amber); border-color: rgba(217, 144, 42, 0.45); }
 .rel.ota { --c: var(--blue); }
-.rel[open] { background: #eef0fb;  }
+.rel[open] { background: var(--card);  }
 summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 18px; }
 summary::-webkit-details-marker { display: none; }
 summary:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; border-radius: 20px; }
@@ -42,11 +43,11 @@ summary:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2
 .t strong { font-size: 17px; }
 .t small { color: var(--muted); font-size: 13px; }
 .badge { flex: none; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: var(--c); border: 1px solid currentColor; }
-.body { padding: 0 18px 14px; color: #3a4266; }
+.body { padding: 0 18px 14px; color: var(--text2); }
 .grp h3 { margin: 14px 0 0; font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .grp.nou h3 { color: var(--accent-soft); }
-.grp.reparat h3 { color: #8a5a00; }
-.grp.catalog h3 { color: #1b7a50; }
+.grp.reparat h3 { color: var(--amber); }
+.grp.catalog h3 { color: var(--green); }
 .rel ul { margin: 0; padding: 0 4px 0 26px; }
 .zone { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1.5; padding: 0 8px; margin-right: 4px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); vertical-align: 1px; white-space: nowrap; }
 .rel li { margin: 7px 0; }
@@ -96,6 +97,7 @@ footer { margin-top: 40px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
         <ul>
           <li><span class="zone">obligații</span> Din 2 ianuarie până pe 1 martie, Acasă îți arată bunurile fără impozit trecut și le adaugi pe toate deodată.</li>
           <li><span class="zone">obligații</span> La reînnoirea unui impozit alegi: ai plătit o rată sau tot anul. Următoarea reamintire vine la data potrivită.</li>
+          <li><span class="zone">site</span> ciclio.app are și temă întunecată: o urmează pe cea a telefonului sau a calculatorului tău.</li>
         </ul>
       </section>
       
@@ -108,6 +110,7 @@ footer { margin-top: 40px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
         <ul>
           <li><span class="zone">obligations</span> From 2 January to 1 March, Home shows the assets with no tax date, so you can add them all at once.</li>
           <li><span class="zone">obligations</span> When renewing a tax, say whether you paid one instalment or the whole year. The next reminder follows.</li>
+          <li><span class="zone">site</span> ciclio.app has a dark theme too: it follows your phone or computer.</li>
         </ul>
       </section>
       
@@ -115,59 +118,7 @@ footer { margin-top: 40px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
       
       </div>
     </details>
-    <details class="rel release" open>
-      <summary>
-        <span class="dot"></span>
-        <span class="t"><strong><span data-l="ro">Versiunea 1.4.0</span><span data-l="en">Version 1.4.0</span></strong>
-        <small><span data-l="ro">22 decembrie 2026</span><span data-l="en">December 22, 2026</span></small></span>
-        <span class="badge"><span data-l="ro">în Google Play</span><span data-l="en">on Google Play</span></span>
-      </summary>
-      <div class="body" data-l="ro">
-      <section class="grp nou">
-        <h3>Nou</h3>
-        <ul>
-          <li><span class="zone">widget</span> În lista de widgeturi a telefonului vezi acum cum arată fiecare, înainte să-l pui.</li>
-          <li><span class="zone">obligații</span> Poți atașa și un PDF, de exemplu polița primită pe e-mail. Rămâne doar pe telefon.</li>
-        </ul>
-      </section>
-      <section class="grp reparat">
-        <h3>Reparat</h3>
-        <ul>
-          <li><span class="zone">notificări</span> „Reamintire în 7 zile”, apăsat din notificare cu aplicația închisă, amână acum pe loc.</li>
-        </ul>
-      </section>
-      <section class="grp ajustat">
-        <h3>Ajustat</h3>
-        <ul>
-          <li><span class="zone">obligații</span> Când ștergi o obligație, dispar și poza și PDF-ul ei de pe telefon.</li>
-        </ul>
-      </section>
-      
-      </div>
-      <div class="body" data-l="en">
-      <section class="grp nou">
-        <h3>New</h3>
-        <ul>
-          <li><span class="zone">widget</span> The phone's widget list now shows what each one looks like before you add it.</li>
-          <li><span class="zone">obligations</span> You can attach a PDF too, such as a policy you got by email. It stays on your phone only.</li>
-        </ul>
-      </section>
-      <section class="grp reparat">
-        <h3>Fixed</h3>
-        <ul>
-          <li><span class="zone">notifications</span> “Remind me in 7 days”, tapped on a notification while the app is closed, now works right away.</li>
-        </ul>
-      </section>
-      <section class="grp ajustat">
-        <h3>Improved</h3>
-        <ul>
-          <li><span class="zone">obligations</span> When you delete an obligation, its photo and PDF are removed from your phone too.</li>
-        </ul>
-      </section>
-      
-      </div>
-    </details>
-    <details class="rel ota">
+    <details class="rel ota" open>
       <summary>
         <span class="dot"></span>
         <span class="t"><strong><span data-l="ro">Actualizare automată</span><span data-l="en">Automatic update</span></strong>

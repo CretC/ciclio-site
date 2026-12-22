@@ -3,27 +3,39 @@
    from inside their narrow .wrap. */
 @font-face { font-family: Gabarito; src: url(fonts/gabarito-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
 @font-face { font-family: Gabarito; src: url(fonts/gabarito-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+:root { --band: #4b61e0; --band-deep: #3a4dc4; --text2: #3a4266; --field: #fff; --tint: #e3e7fb; --tint-line: #c3cbf5; --hint: #767d9c; --error: #b32626; --answer-key: #3a4dc4; }
+/* Dark, when the phone or the computer is on dark. `html:root` outweighs the light `:root` each page
+   sets for itself, so this is the only place with dark colours (the home page has its own, home.css). */
+@media (prefers-color-scheme: dark) {
+  html:root {
+    --bg: #0e1228; --fg: #eceffc; --text2: #ccd2ee; --muted: #a3abcf; --card: #1a2042; --field: #11162f; --line: #343c69;
+    --accent-soft: #a9b5ff; --tint: #222a57; --tint-line: #45509a; --hint: #8790b8; --error: #ff9a9a; --answer-key: #a9b5ff;
+    --red: #ff9a9a; --amber: #f2bd62; --green: #6fd3a4; --blue: #a9b5ff;
+    --band: #3444ad; --band-deep: #28368e;
+    color-scheme: dark;
+  }
+}
 body { overflow-x: clip; }
 .wrap h1, .wrap h2, .brand { font-family: Gabarito, system-ui, sans-serif; }
 .wrap .top {
   margin: calc(-1 * max(20px, env(safe-area-inset-top))) calc(50% - 50vw) 0;
   padding: max(18px, env(safe-area-inset-top)) max(20px, calc((100vw - 1200px) / 2)) 18px;
-  background: #4b61e0;
+  background: var(--band);
   color: #fff;
   flex-wrap: wrap;
   gap: 8px 18px;
 }
 .top .brand { color: #fff; font-size: 25px; font-weight: 700; }
 .top .brand rect { fill: #fff; }
-.top .brand g { stroke: #4b61e0; }
+.top .brand g { stroke: var(--band); }
 .menu { order: 2; display: flex; gap: 4px; margin-right: auto; }
 .menu a { font-size: 16px; font-weight: 600; color: #fff; text-decoration: none; padding: 9px 12px; border-radius: 10px; white-space: nowrap; }
-.menu a:hover { color: #fff; background: #3a4dc4; }
+.menu a:hover { color: #fff; background: var(--band-deep); }
 .menu a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .top .langs { order: 3; border: 0; padding: 0; gap: 0; background: none; }
 .top .langs a, .top .langs button { font-size: 16px; font-weight: 600; color: #fff; padding: 9px 12px; border-radius: 10px; }
-.top .langs a:hover, .top .langs button:hover { background: #3a4dc4; }
-.top .langs a[aria-current="true"], .top .langs button[aria-pressed="true"] { background: #fff; color: #4b61e0; }
+.top .langs a:hover, .top .langs button:hover { background: var(--band-deep); }
+.top .langs a[aria-current="true"], .top .langs button[aria-pressed="true"] { background: #fff; color: var(--band); }
 .top :focus-visible { outline: 3px solid #ffcb47; outline-offset: 2px; }
 @media (max-width: 860px) {
   .menu { order: 4; flex-basis: 100%; margin: 0 -10px; }
