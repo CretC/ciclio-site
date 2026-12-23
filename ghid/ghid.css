@@ -61,3 +61,11 @@ footer { margin-top: 40px; }
 footer .in { display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
 footer .in span { margin-right: auto; }
 footer a { color: var(--muted); }
+
+/* "Ți-a fost util?" (P73): a thin row under the install button; hidden without JavaScript. */
+.vote { margin-top: 32px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.vote[hidden], .vote [hidden] { display: none; }
+.voteq, .votedone { margin: 0; font-weight: 700; }
+.votebtns { display: flex; gap: 10px; }
+.votebtns button { font: inherit; font-size: 0.95em; font-weight: 700; min-height: 48px; min-width: 72px; padding: 8px 20px; border-radius: 14px; border: 2px solid var(--field-line); background: var(--field); color: var(--accent-soft); cursor: pointer; }
+.votenote { flex-basis: 100%; margin: 0; font-size: 0.82em; color: var(--muted); }

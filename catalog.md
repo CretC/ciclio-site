@@ -12,8 +12,8 @@ Generat din catalog; nu edita de mână. Informații orientative, nu consultanț
 | Rovinietă | Vehicul | Cerut de lege | la 1 an | 30 de zile, 7 zile, 1 zi | Vehicul (Autoturism, Autoutilitară, Autorulotă, Autobuz / microbuz) | [1](https://legislatie.just.ro/Public/DetaliiDocument/272230) |
 | Impozit pe mijlocul de transport | Vehicul | Cerut de lege | la 6 luni; date sugerate: 31 martie, 30 septembrie | 30 de zile, 7 zile, 1 zi | Vehicul (Autoturism, Autoutilitară, Motocicletă, Autorulotă, Rulotă, Remorcă, Scuter / moped, Tractor, Camion (peste 3,5 t), Autobuz / microbuz, Barcă / ambarcațiune, Jet ski) | [1](https://legislatie.just.ro/Public/DetaliiDocument/171282) |
 | CASCO / asigurare facultativă | Vehicul | Practică recomandată | la 1 an | 30 de zile, 7 zile, 1 zi | — | — |
-| Extinctor | Vehicul | Cerut de lege; practică recomandată la tractor | la 1 an | 30 de zile, 7 zile | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/41006) |
-| Trusă medicală auto | Vehicul | Cerut de lege; practică recomandată la tractor | o singură dată | 30 de zile, 7 zile | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/41006) |
+| Extinctor | Vehicul | Cerut de lege | la 1 an | 30 de zile, 7 zile | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/41006) |
+| Trusă medicală auto | Vehicul | Cerut de lege | o singură dată | 30 de zile, 7 zile | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/41006) |
 | Verificare tahograf | Vehicul | Cerut de lege | la 2 ani; de la data efectuării | 30 de zile, 7 zile | — | [1](https://eur-lex.europa.eu/eli/reg/2014/165/oj) |
 | Inspecție ambarcațiune (ANR) | Vehicul | Cerut de lege | o singură dată | 30 de zile, 7 zile | Vehicul (Barcă / ambarcațiune, Jet ski) | [1](https://legislatie.just.ro/Public/DetaliiDocument/198659) [2](https://portal.rna.ro/siguranta-navigatiei/zone-agrement-nautic/) (neverificat) |
 | Certificat de conducător ambarcațiune | Vehicul | Cerut de lege | o singură dată | 3 luni, 1 lună, 7 zile | — | [1](https://legislatie.just.ro/Public/DetaliiDocument/198659) [2](https://portal.rna.ro/siguranta-navigatiei/zone-agrement-nautic/) (neverificat) |
@@ -77,8 +77,8 @@ Rândul de sub tipul ales, când omul adaugă o obligație.
 - **Rovinietă**: Legea cere rovinieta pentru drumurile naționale, plătită înainte de drum, pe 1, 10, 30, 60 de zile sau 12 luni. Pune data de expirare; pentru una scurtă alege „O singură dată”.
 - **Impozit pe mijlocul de transport**: Legea cere impozitul anual pe vehicul, plătit în două rate: până la 31 martie și 30 septembrie. Plata întreagă până la 31 martie poate aduce o reducere, dacă primăria o dă.
 - **CASCO / asigurare facultativă**: Nu e cerută de lege. CASCO plătește și reparația propriei mașini, nu doar a altora, de pildă după un accident sau un furt. Pune data la care expiră polița.
-- **Extinctor**: Legea cere stingător omologat în autovehicule, nu și în tractoare. Termenul de pe el îl pune producătorul, nu legea. Pune data de valabilitate de pe etichetă; după ea, nu mai e sigur că funcționează.
-- **Trusă medicală auto**: Legea cere o trusă medicală de prim ajutor omologată în autovehicule, nu și în tractoare. Medicamentele din ea expiră. Pune cea mai apropiată dată de expirare de pe ambalajul trusei.
+- **Extinctor**: Legea cere stingător omologat în autovehicule și tractoare, nu și la motociclete și mopede. Termenul de pe el îl pune producătorul, nu legea. Pune data de valabilitate de pe etichetă; după ea, nu mai e sigur că funcționează.
+- **Trusă medicală auto**: Legea cere o trusă medicală de prim ajutor omologată în autovehicule și tractoare. Medicamentele din ea expiră. Pune cea mai apropiată dată de expirare de pe ambalajul trusei.
 - **Verificare tahograf**: Regulile UE cer verificarea tahografului la cel mult 2 ani, la un atelier autorizat. Se aplică vehiculelor care au tahograf. Pune data următoarei verificări: la 2 ani după cea de pe plăcuța de montaj.
 - **Inspecție ambarcațiune (ANR)**: De regulă, ambarcațiunile de agrement se inspectează tehnic periodic, iar permisul de navigație are o dată de expirare. Pune data de expirare din permis; verifică la Autoritatea Navală Română.
 - **Certificat de conducător ambarcațiune**: De regulă, ambarcațiunea se conduce cu un certificat de conducător potrivit zonei de navigație. Pune data de expirare scrisă pe certificatul tău, dacă are una.
