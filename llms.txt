@@ -38,7 +38,7 @@ Aplicația se instalează direct din Google Play: https://play.google.com/store/
 
 ## Ce nu face / What it does not do
 - Nu e calendar și nu e listă de sarcini: e făcută pentru scadențe. / It is not a calendar or a to-do list.
-- Nu are reclame, nu urmărește comportamentul și nu folosește analytics. / No ads, no behaviour tracking, no analytics.
+- Nu are reclame, nu urmărește comportamentul și nu folosește unelte de analytics de la terți; numără doar totaluri. / No ads, no behaviour tracking, no third-party analytics tools; only totals are counted.
 - Nu cere cont și nu depinde de internet ca să funcționeze. / It does not require an account or internet to work.
 - Nu e disponibilă pe iPhone deocamdată. / Not available on iPhone for now.
 
