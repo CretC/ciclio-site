@@ -62,6 +62,7 @@ notificărilor, starea permisiunilor; numerele de 13 cifre care arată a CNP, or
 cont își vede doar propriile date, impus în baza de date, nu doar în aplicație.</li>
 <li><strong>De ce:</strong> ca să-ți regăsești datele pe alt telefon sau după
 o reinstalare (temei: executarea serviciului pe care l-ai cerut).</li>
+<li><strong>Revenirea contului pe un telefon nou</strong> (de la versiunea 1.5.0, Android 9 sau mai nou): când ești conectat, aplicația creează pe telefon o cheie de refacere, păstrată de Google Play services. Dacă muți datele direct pe un telefon nou sau îl refaci din copia Google, cheia ajunge și acolo, iar contul poate reveni fără să te conectezi din nou. În cloud ajunge doar dacă ai copia de rezervă Android pornită și blocare de ecran, criptată cap la cap; nici Google, nici noi nu o putem citi. Pe server ținem perechea ei publică: un identificator al cheii, cheia publică, tipul de autentificator și câteva date tehnice, plus data creării și a ultimei folosiri, legate de contul tău. Temei: executarea serviciului pe care l-ai cerut. Le ținem până când le ștergi cu „Deconectare” sau „Șterge contul și datele din cloud”, ori până le înlocuiește o cheie nouă (cel mult 10 pe cont); cheia unui telefon de pe care ai dezinstalat aplicația rămâne pe server până atunci. „Deconectare” șterge cheile tuturor telefoanelor contului. Fără internet sau dacă serverul nu răspunde, cheile de pe server pot rămâne, iar celelalte telefoane pot rămâne conectate: conectează-te din nou și apasă „Deconectare” cu internet. După o deconectare reușită, un alt telefon mai poate sincroniza cel mult aproximativ o oră. Copia cheii din cloud se șterge după ce telefonul are din nou internet. Fără cont nu se creează nicio cheie și nu se trimite nimic.</li>
 <li>Notificările rămân calculate pe fiecare telefon; serverul nu trimite notificări.</li>
 </ul>
 
@@ -103,8 +104,7 @@ furnizorului expiră în cel mult 30 de zile. Fără acces la telefon: vezi
 <li>Android își poate face propria copie de rezervă a datelor aplicației în
 contul tău Google (Android Auto Backup) — mecanism controlat de tine, din
 setările Google; noi nu avem acces la el. Copia include obligațiile și
-setările, dar nu și pozele și fișierele PDF atașate și nici sesiunea de cont (te reconectezi
-după restaurare). La mutarea directă pe un telefon nou cu Android 12 sau mai nou (cablu sau Wi-Fi),
+setările, dar nu și pozele și fișierele PDF atașate și nici sesiunea de cont (până la versiunea 1.4.0 te reconectezi după restaurare; de la 1.5.0 contul poate reveni cu cheia de refacere, §2). La mutarea directă pe un telefon nou cu Android 12 sau mai nou (cablu sau Wi-Fi),
 pozele și fișierele PDF se mută și ele.</li>
 </ul>
 
@@ -311,6 +311,7 @@ Frankfurt region (Germany, EU); our contract is with Supabase Pte. Ltd. (Singapo
 only read its own data, enforced in the database, not just in the app.</li>
 <li><strong>Why:</strong> so you can recover your data on another phone or after
 reinstalling (legal basis: performing the service you asked for).</li>
+<li><strong>Your account on a new phone</strong> (from version 1.5.0, Android 9 or later): while you are signed in, the app creates a restore key on your phone, kept by Google Play services. If you move your data directly to a new phone, or restore it from your Google backup, the key arrives there too and your account can come back without signing in again. It reaches the cloud only if Android backup is on and you have a screen lock, end-to-end encrypted; neither Google nor we can read it. On the server we keep its public half: a key identifier, the public key, the authenticator type and a few technical fields, plus when it was created and last used, linked to your account. Legal basis: performing the service you asked for. We keep these until you remove them with "Sign out" or "Delete account and cloud data", or until a new key replaces one (at most 10 per account); the key of a phone where you uninstalled the app stays on the server until then. "Sign out" deletes the keys of all the account's phones. With no internet, or if the server does not answer, the server keys may remain and your other phones may stay signed in: sign in again and tap "Sign out" while online. After a successful sign-out, another phone can still sync for up to about an hour. The cloud copy of the key is removed after the phone is online again. Without an account no key is created and nothing is sent.</li>
 <li>Notifications are still computed on each phone; the server sends none.</li>
 </ul>
 
@@ -352,7 +353,7 @@ deletion page</a>.</li>
 <li>Android may back up the app's data to your own Google account (Android Auto
 Backup) — controlled by you in your Google settings; we have no access to it.
 The copy includes your obligations and settings, but not attached photos and PDF files or
-the account session (you sign in again after a restore). When you move directly
+the account session (up to version 1.4.0 you sign in again after a restore; from 1.5.0 your account can come back with the restore key, §2). When you move directly
 to a new phone running Android 12 or later (cable or Wi-Fi), photos and PDF files are moved too.</li>
 </ul>
 
