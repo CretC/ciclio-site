@@ -21,7 +21,7 @@
 
 <article id="ro">
 <h1>Politica de confidențialitate — Ciclio</h1>
-<p class="meta">Ultima actualizare: 23 decembrie 2026</p>
+<p class="meta">Ultima actualizare: 24 decembrie 2026</p>
 
 <p><strong>Pe scurt:</strong> fără cont, obligațiile, pozele și detaliile tale nu ajung la noi; aplicația verifică doar dacă are o actualizare. Singura excepție: dacă ceri să fii anunțat când apare Ciclio Pro, trimitem adresa ta de e-mail (§5e); altfel, nimic.
 Dacă folosești completarea din poză, componentele Google care citesc documentul trimit lui Google date tehnice despre funcționarea lor, nu poza și nici textul (§1).
@@ -39,6 +39,7 @@ contact: <a href="mailto:contact@ciclio.app">contact@ciclio.app</a>.</p>
 <li>Aplicația nu trimite datele tale (obligații, bunuri, detalii, poze) către niciun server și nu cere înregistrare. Singura excepție: dacă ceri să fii anunțat când apare Ciclio Pro, trimitem adresa ta de e-mail (§5e); altfel, nimic.</li>
 <li><strong>Actualizări:</strong> la pornire, aplicația întreabă serviciul de actualizări Expo (EAS Update, operat de 650 Industries, Inc., SUA) dacă există o versiune nouă. Cererea conține un identificator aleator al instalării, generat de aplicație, versiunea aplicației și platforma (Android); ca la orice cerere web, furnizorul vede și adresa IP. Nu conține nimic despre tine sau despre obligațiile tale. Temeiul: interesul legitim de a-ți livra reparații; transferul în SUA se face pe baza clauzelor contractuale standard ale furnizorului. Din aceste cereri, Expo ne arată și totaluri: câte instalări au cerut actualizări pe zi și pe versiune și câte actualizări au eșuat. Le folosim ca să știm dacă o actualizare a ajuns și până când păstrăm o versiune veche (interesul legitim de a întreține aplicația). Nu vedem identificatorii și nu știm cine ești. Te poți opune scriind la contact@ciclio.app.</li>
 <li><strong>Completare din poză (opțional):</strong> când alegi „Completează din poză”, scanarea documentului și recunoașterea textului se fac pe telefon, cu componente Google Play services (ML Kit). Poza și textul recunoscut nu pleacă de pe telefon și noi nu le primim. Ca la orice folosire a acestor componente, Google primește date tehnice despre funcționarea lor: modelul telefonului și versiunea Android, versiunea aplicației, un identificator al dispozitivului, durata și rezultatul procesării (de ex. coduri de eroare) și tipul operației. Google le folosește ca să le întrețină, să le îmbunătățească și să prevină abuzurile, conform propriei politici (policies.google.com/privacy), și nu le transmite altora. Noi nu le primim. Dacă nu folosești completarea din poză, aceste date nu se trimit. Poți scana și un act de identitate (pașaport, permis de conducere): aplicația preia din el doar tipul actului și data expirării; numele, numărul actului și CNP-ul nu se preiau. Dacă păstrezi poza la obligație, ea conține tot ce e tipărit pe act și rămâne doar pe telefon (nu se sincronizează și nu intră în copia din contul Google).</li>
+<li><strong>Site-uri oficiale (opțional):</strong> la unele obligații poți deschide în browser pagini RAR, AIDA (BAAR), CNAIR, PADROM sau ANRE. Aplicația nu adaugă nimic despre tine în adresă; ce scrii acolo ajunge la cine ține site-ul, după regulile lui. Dacă apeși „Copiază”, numărul de înmatriculare sau seria de șasiu ajunge în clipboard-ul telefonului, de unde îl pot citi tastatura și aplicația în care lipești.</li>
 <li>Notificările sunt programate pe telefon, din datele locale.</li>
 </ul>
 
@@ -61,6 +62,7 @@ notificărilor, starea permisiunilor; numerele de 13 cifre care arată a CNP, or
 cont își vede doar propriile date, impus în baza de date, nu doar în aplicație.</li>
 <li><strong>De ce:</strong> ca să-ți regăsești datele pe alt telefon sau după
 o reinstalare (temei: executarea serviciului pe care l-ai cerut).</li>
+<li><strong>Revenirea contului pe un telefon nou</strong> (de la versiunea 1.5.0, Android 9 sau mai nou): când ești conectat, aplicația creează pe telefon o cheie de refacere, păstrată de Google Play services. Dacă muți datele direct pe un telefon nou sau îl refaci din copia Google, cheia ajunge și acolo, iar contul poate reveni fără să te conectezi din nou. În cloud ajunge doar dacă ai copia de rezervă Android pornită și blocare de ecran, criptată cap la cap; nici Google, nici noi nu o putem citi. Pe server ținem perechea ei publică: un identificator al cheii, cheia publică, tipul de autentificator și câteva date tehnice, plus data creării și a ultimei folosiri, legate de contul tău. Temei: executarea serviciului pe care l-ai cerut. Le ținem până când le ștergi cu „Deconectare” sau „Șterge contul și datele din cloud”, ori până le înlocuiește o cheie nouă (cel mult 10 pe cont); cheia unui telefon de pe care ai dezinstalat aplicația rămâne pe server până atunci. „Deconectare” șterge cheile tuturor telefoanelor contului. Fără internet sau dacă serverul nu răspunde, cheile de pe server pot rămâne, iar celelalte telefoane pot rămâne conectate: conectează-te din nou și apasă „Deconectare” cu internet. După o deconectare reușită, un alt telefon mai poate sincroniza cel mult aproximativ o oră. Copia cheii din cloud se șterge după ce telefonul are din nou internet. Fără cont nu se creează nicio cheie și nu se trimite nimic.</li>
 <li>Notificările rămân calculate pe fiecare telefon; serverul nu trimite notificări.</li>
 </ul>
 
@@ -102,8 +104,7 @@ furnizorului expiră în cel mult 30 de zile. Fără acces la telefon: vezi
 <li>Android își poate face propria copie de rezervă a datelor aplicației în
 contul tău Google (Android Auto Backup) — mecanism controlat de tine, din
 setările Google; noi nu avem acces la el. Copia include obligațiile și
-setările, dar nu și pozele și fișierele PDF atașate și nici sesiunea de cont (te reconectezi
-după restaurare). La mutarea directă pe un telefon nou cu Android 12 sau mai nou (cablu sau Wi-Fi),
+setările, dar nu și pozele și fișierele PDF atașate și nici sesiunea de cont (până la versiunea 1.4.0 te reconectezi după restaurare; de la 1.5.0 contul poate reveni cu cheia de refacere, §2). La mutarea directă pe un telefon nou cu Android 12 sau mai nou (cablu sau Wi-Fi),
 pozele și fișierele PDF se mută și ele.</li>
 </ul>
 
@@ -270,7 +271,7 @@ ca o funcție nouă care o atinge să devină disponibilă.</p>
 
 <article id="en">
 <h1>Privacy policy — Ciclio</h1>
-<p class="meta">Last updated: 23 December 2026</p>
+<p class="meta">Last updated: 24 December 2026</p>
 
 <p><strong>In short:</strong> without an account, your obligations, photos and details never reach us; the app only checks whether an update is available. The one exception: if you ask to be told when Ciclio Pro is out, we send your email address (§5e); otherwise, nothing.
 If you use fill-in from a photo, the Google components that read the document send Google technical data about how they work, never the photo or the text (§1).
@@ -288,6 +289,7 @@ contact: <a href="mailto:contact@ciclio.app">contact@ciclio.app</a>.</p>
 <li>The app does not send your data (obligations, assets, details, photos) to any server and does not ask you to register. The one exception: if you ask to be told when Ciclio Pro is out, we send your email address (§5e); otherwise, nothing.</li>
 <li><strong>Updates:</strong> on start, the app asks the Expo update service (EAS Update, run by 650 Industries, Inc., USA) whether a new version exists. The request carries a random installation identifier generated by the app, the app version and the platform (Android); as with any web request, the provider also sees the IP address. Nothing about you or your obligations. Legal basis: legitimate interest in delivering fixes; the transfer to the USA relies on the provider’s standard contractual clauses. From these requests Expo also shows us totals: how many installations checked for updates per day and version, and how many updates failed. We use them to know whether an update arrived and how long to keep an old version (legitimate interest in maintaining the app). We do not see the identifiers and do not know who you are. You can object by writing to contact@ciclio.app.</li>
 <li><strong>Fill in from a photo (optional):</strong> when you choose “Fill in from a photo”, document scanning and text recognition run on your phone, using Google Play services components (ML Kit). The photo and the recognised text never leave your phone and we never receive them. As with any use of these components, Google receives technical data about how they work: phone model and Android version, app version, a device identifier, processing time and outcome (e.g. error codes) and the type of operation. Google uses it to maintain and improve the components and to prevent abuse, under its own privacy policy (policies.google.com/privacy), and does not pass it on. We never receive it. If you don't use fill-in from a photo, this data is not sent. You can also scan an ID document (passport, driving licence): the app takes only the document type and the expiry date from it; the name, the document number and the personal ID number (CNP) are not taken. If you keep the photo with the obligation, it holds everything printed on the document and stays only on your phone (it does not sync and is not part of the copy in your Google account).</li>
+<li><strong>Official sites (optional):</strong> on some obligations you can open RAR, AIDA (BAAR), CNAIR, PADROM or ANRE pages in your browser. The app adds nothing about you to the address; what you type there goes to whoever runs the site, under their rules. If you tap “Copy”, the plate number or VIN is placed on your phone’s clipboard, where your keyboard and the app you paste into can read it.</li>
 <li>Notifications are scheduled on the phone, from local data.</li>
 </ul>
 
@@ -309,6 +311,7 @@ Frankfurt region (Germany, EU); our contract is with Supabase Pte. Ltd. (Singapo
 only read its own data, enforced in the database, not just in the app.</li>
 <li><strong>Why:</strong> so you can recover your data on another phone or after
 reinstalling (legal basis: performing the service you asked for).</li>
+<li><strong>Your account on a new phone</strong> (from version 1.5.0, Android 9 or later): while you are signed in, the app creates a restore key on your phone, kept by Google Play services. If you move your data directly to a new phone, or restore it from your Google backup, the key arrives there too and your account can come back without signing in again. It reaches the cloud only if Android backup is on and you have a screen lock, end-to-end encrypted; neither Google nor we can read it. On the server we keep its public half: a key identifier, the public key, the authenticator type and a few technical fields, plus when it was created and last used, linked to your account. Legal basis: performing the service you asked for. We keep these until you remove them with "Sign out" or "Delete account and cloud data", or until a new key replaces one (at most 10 per account); the key of a phone where you uninstalled the app stays on the server until then. "Sign out" deletes the keys of all the account's phones. With no internet, or if the server does not answer, the server keys may remain and your other phones may stay signed in: sign in again and tap "Sign out" while online. After a successful sign-out, another phone can still sync for up to about an hour. The cloud copy of the key is removed after the phone is online again. Without an account no key is created and nothing is sent.</li>
 <li>Notifications are still computed on each phone; the server sends none.</li>
 </ul>
 
@@ -350,7 +353,7 @@ deletion page</a>.</li>
 <li>Android may back up the app's data to your own Google account (Android Auto
 Backup) — controlled by you in your Google settings; we have no access to it.
 The copy includes your obligations and settings, but not attached photos and PDF files or
-the account session (you sign in again after a restore). When you move directly
+the account session (up to version 1.4.0 you sign in again after a restore; from 1.5.0 your account can come back with the restore key, §2). When you move directly
 to a new phone running Android 12 or later (cable or Wi-Fi), photos and PDF files are moved too.</li>
 </ul>
 
