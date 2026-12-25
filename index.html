@@ -211,13 +211,15 @@ form .btn{grid-column:1/-1;justify-content:center}
  h1{font-size:clamp(29px,8vw,44px)}
  .hero{padding-top:4px;min-height:calc(100svh - 110px)}
  section p{font-size:17px;margin-top:12px;max-width:none}.own{margin-top:16px;gap:6px}.own button{padding:0 9px;font-size:14px}.act{margin-top:16px;gap:6px}
- .film{width:max(140vw,64svh);left:50%;top:auto;bottom:calc(100lvh - 100svh + 54px);aspect-ratio:1;transform:translateX(-50%)}
+ .film{width:max(140vw,64svh);left:50%;top:auto;bottom:calc(100lvh - 100svh + 26px);aspect-ratio:1;transform:translateX(-50%)}
  /* The backdrop goes on above the picture: its top strip, mirrored and stretched. */
  .film::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:100%;background:url(img/an/tall.jpg) 0 0/100% 1000%;transform:scaleY(-1)}
  .film::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:30%;background:url(img/an/tall.jpg) 0 100%/100% 1000%;transform:scaleY(-1)}
  #pin{width:38px;height:48px;margin:-48px 0 0 -19px}
  .lock{top:auto;bottom:80px;left:20px;right:20px;width:auto}.dock{left:20px;right:20px;bottom:12px;gap:10px}.dock .btn{flex:1;justify-content:center;text-align:center;line-height:1.15;padding:0 8px;font-size:17px}.logo svg{width:48px;height:48px}.plus{width:56px;height:56px}.act .btn,.end .btn{display:none}
  .dock::before{content:'';position:absolute;z-index:-1;inset:-26px -20px -12px;background:linear-gradient(#3f5cc000,#3f5cc0 34%);pointer-events:none}.note{padding:9px 13px;margin:0}.note+.note{display:none}
+ #glass{background:#2a479fee}
+ .hero p{margin-top:8px;max-width:none}.hero .own{margin-top:10px}.own legend{position:absolute;left:-9999px}.act{margin-top:10px}.hero .act span{font-size:15px}
  .hint{left:50%;right:auto;bottom:160px;transform:translateX(-50%);white-space:nowrap;font-size:15px}
  .step{min-height:66svh}.flow{padding:7svh 0}.list dd,.list{font-size:17px}.sign .board{padding:14px;border-width:5px}.sign .btn{min-height:50px}.sum{font-size:clamp(34px,10.5vw,54px)}
  .end{min-height:0;padding-bottom:max(100vw,60svh)}.end img{display:none}
@@ -328,11 +330,11 @@ void main(){
   // A small copy is enough for something seen through satin glass, and costs far less per frame.
   const mini = document.createElement('canvas'), mx = mini.getContext('2d', { alpha: false });
   function draw() {
-    if (!U || !w || !(src[0].naturalWidth || src[1])) return;
+    if (!U || !w || src[0].naturalWidth === 0) return;
     const mh = small.matches ? 240 : 135;
     if (mini.height !== mh) { mini.width = 240; mini.height = mh; mx.imageSmoothingQuality = 'high'; }
     try { mx.drawImage(src[0], 0, 0, 240, mh); if (src[1]) mx.drawImage(src[1], src[1].offsetLeft / film.clientWidth * 240, src[1].offsetTop / film.clientHeight * mh, src[1].offsetWidth / film.clientWidth * 240, src[1].offsetHeight / film.clientHeight * mh); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mini); } catch { return; }
-    gl.drawArrays(gl.TRIANGLES, 0, 3); cv.classList.add('gl');
+    gl.drawArrays(gl.TRIANGLES, 0, 3); cv.classList.add('gl'); cv.style.maskImage = '';
   }
   const paint = () => { if (U && w && cv.classList.contains('gl')) gl.drawArrays(gl.TRIANGLES, 0, 3); };
   // The sheets come up from below with the text on them, pass over the model and leave at the top.
@@ -340,15 +342,17 @@ void main(){
     const vh = innerHeight, sm = small.matches, pad = sm ? 26 : 46; let k = 0, cover = 0; bands.fill(-9999);
     for (const el of rides) {
       const b = el.getBoundingClientRect(); if (b.bottom < -160 || b.top > vh + 160 || k > 5) continue;
-      const y0 = el === say ? -9999 : b.top - pad, y1 = b.bottom + pad; bands[k * 2] = y0; bands[k * 2 + 1] = y1; k++;
+      const y0 = el === say ? -9999 : b.top - pad, y1 = b.bottom + (sm && el === say ? 0 : pad); bands[k * 2] = y0; bands[k * 2 + 1] = y1; k++;
       if (sm) cover = Math.max(cover, Math.min((vh - 40 - y0) / 60, (y1 - vh + 130) / 60));
     }
     $('lock').style.opacity = sm && $('mine').hidden ? Math.max(0, Math.min(1, 1 - cover - signUp * 3)) : '';
     if (U) { gl.uniform2fv(U.band, bands); paint(); }
-    else cv.style.clipPath = k ? 'inset(' + Math.max(0, bands[0]) + 'px 0 ' + Math.max(0, vh - bands[1]) + 'px 0)' : 'inset(100%)';
+    // Until the glass is really drawn, the plain tint stays behind the words only, never over the model.
+    if (cv.classList.contains('gl')) cv.style.maskImage = '';
+    else { const [a, z] = k ? bands : [-99, -99]; cv.style.maskImage = `linear-gradient(#0000 ${a - 40}px,#000 ${a}px,#000 ${z - 10}px,#0000 ${z + 40}px)`; }
   }
   function fit() {
-    const S = say.getBoundingClientRect(), F = film.getBoundingClientRect(), dpr = 1, sm = small.matches;
+    const S = say.getBoundingClientRect(), F = film.getBoundingClientRect(), sm = small.matches, dpr = sm ? .5 : 1; // satin hides the lower resolution, and a phone draws a quarter of it
     w = sm ? innerWidth : Math.round(S.right + 330); h = box.clientHeight;
     cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     if (U) {
@@ -358,6 +362,7 @@ void main(){
     }
     follow();
   }
+  cv.addEventListener('webglcontextlost', () => { U = null; cv.classList.remove('gl'); follow(); });
   new ResizeObserver(fit).observe(box); new ResizeObserver(fit).observe(say);
   addEventListener('scroll', follow, { passive: true });
   if (!src[0].complete) src[0].addEventListener('load', draw, { once: true });
@@ -546,7 +551,7 @@ const owned = {};
 function own() {
   chips.forEach(c => { owned[c.dataset.cat] = c.getAttribute('aria-pressed') === 'true'; });
   const n = items.filter(i => owned[i.cat]).length;
-  $('count').textContent = n ? 'Cu ce ai ales, sunt ' + n + (n % 100 >= 20 ? ' de' : '') + ' termene într-un an. Tu le notezi, telefonul te anunță din timp.' : 'Alege ce ai și vezi câte termene se strâng într-un an.';
+  $('count').textContent = n ? (small.matches ? 'Ai ' : 'Cu ce ai ales, sunt ') + n + (n % 100 >= 20 ? ' de' : '') + ' termene într-un an.' + (small.matches ? ' Atinge ce mai ai:' : '') : 'Alege ce ai și vezi câte termene se strâng într-un an.';
   road?.own(owned); show(road.pos(), true);
 }
 chips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); own(); }));
