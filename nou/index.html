@@ -23,8 +23,8 @@ a{color:inherit;text-underline-offset:3px}
 #road{position:fixed;inset:0;height:100lvh;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #road:active{cursor:grabbing}#road:focus-visible{outline-offset:-6px}
 .film{position:absolute;left:0;top:50%;width:max(100vw,177.78lvh);aspect-ratio:16/9;transform:translateY(-50%);pointer-events:none}
-.film video,.film img{position:absolute;inset:0;width:100%;height:100%}
-.film video{opacity:0;transition:opacity .4s}.on video{opacity:1}.on img{opacity:0;transition:opacity 0s .4s}
+.film #year,.film img{position:absolute;inset:0;width:100%;height:100%}
+#cat{position:absolute}.film #year,#cat{opacity:0;transition:opacity .4s}.on #year,.on #cat{opacity:1}.on img{opacity:0;transition:opacity 0s .4s}
 #grain{position:absolute;inset:0;pointer-events:none}
 #pin{position:absolute;margin:-74px 0 0 -29px;width:58px;height:74px;opacity:0;transition:opacity .2s;filter:drop-shadow(0 6px 8px #0006)}
 #glass{position:fixed;left:0;top:0;pointer-events:none;background:linear-gradient(90deg,#2a479fee 75%,#2a479f00)}
@@ -100,7 +100,7 @@ form .btn{grid-column:1/-1;justify-content:center}
 </style>
 </head>
 <body>
-<div id="road" role="slider" tabindex="0" aria-label="Machetă: anul ca un drum în jurul casei, cu câte un indicator la fiecare termen. Se întoarce cu săgețile." aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><div class="film" id="film"><picture><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="tall.jpg"><img src="big.jpg" alt="" fetchpriority="high"></picture><svg id="pin" viewBox="0 0 58 74"><path d="M29 72C29 72 4 45 4 28a25 25 0 0 1 50 0c0 17-25 44-25 44z" fill="#ffcb47" stroke="#161c3f" stroke-width="3"/><path d="M19 28l7 7 14-15" fill="none" stroke="#161c3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="grain"></div></div>
+<div id="road" role="slider" tabindex="0" aria-label="Machetă: anul ca un drum în jurul casei, cu câte un indicator la fiecare termen. Se întoarce cu săgețile." aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><div class="film" id="film"><picture><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="tall.jpg"><img src="big.jpg" alt="" fetchpriority="high"></picture><canvas id="year"></canvas><canvas id="cat"></canvas><svg id="pin" viewBox="0 0 58 74"><path d="M29 72C29 72 4 45 4 28a25 25 0 0 1 50 0c0 17-25 44-25 44z" fill="#ffcb47" stroke="#161c3f" stroke-width="3"/><path d="M19 28l7 7 14-15" fill="none" stroke="#161c3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="grain"></div></div>
 <canvas id="glass" aria-hidden="true"></canvas>
 <header class="top"><a class="brand" href="#hero">Ciclio</a><a class="opt" href="#cum">Cum merge</a><a class="opt" href="#cost">Cât costă o uitare</a><a class="opt" href="#termen">Încearcă</a></header>
 <main id="main">
@@ -148,7 +148,6 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let road = null, day = -1, mine = null;
 
-// The film of the year is scrubbed, not played: one position for every day.
 const box = $('road'), small = matchMedia('(max-width:900px),(max-aspect-ratio:1/1)');
 const CAM = { wide: { p: [0, -29, 13.2], t: [0, -.2, .1], f: 73.6, sx: -.165, sy: 0, w: 1920, h: 1080 }, tall: { p: [0, -30, 14.5], t: [0, -.2, .5], f: 66, sx: 0, sy: 0, w: 1080, h: 1080 } };
 let signUp = 0;
@@ -156,7 +155,7 @@ let signUp = 0;
 const pane = (() => {
   const cv = $('glass'), film = $('film'), say = document.querySelector('.say'), rides = [...document.querySelectorAll('.ride')], bands = new Float32Array(12);
   const gl = cv.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
-  let src = film.querySelector('img'), w = 0, h = 0, U = null;
+  let src = [film.querySelector('img')], w = 0, h = 0, U = null;
   if (gl) {
     const sh = (t, code) => { const o = gl.createShader(t); gl.shaderSource(o, code); gl.compileShader(o); return o; };
     const p = gl.createProgram();
@@ -189,10 +188,10 @@ void main(){
   // A small copy is enough for something seen through satin glass, and costs far less per frame.
   const mini = document.createElement('canvas'), mx = mini.getContext('2d', { alpha: false });
   function draw() {
-    if (!U || !w || !(src.videoWidth || src.naturalWidth)) return;
+    if (!U || !w || !(src[0].naturalWidth || src[1])) return;
     const mh = small.matches ? 240 : 135;
     if (mini.height !== mh) { mini.width = 240; mini.height = mh; mx.imageSmoothingQuality = 'high'; }
-    try { mx.drawImage(src, 0, 0, 240, mh); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mini); } catch { return; }
+    try { mx.drawImage(src[0], 0, 0, 240, mh); if (src[1]) mx.drawImage(src[1], src[1].offsetLeft / film.clientWidth * 240, src[1].offsetTop / film.clientHeight * mh, src[1].offsetWidth / film.clientWidth * 240, src[1].offsetHeight / film.clientHeight * mh); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mini); } catch { return; }
     gl.drawArrays(gl.TRIANGLES, 0, 3); cv.classList.add('gl');
   }
   const paint = () => { if (U && w && cv.classList.contains('gl')) gl.drawArrays(gl.TRIANGLES, 0, 3); };
@@ -221,12 +220,8 @@ void main(){
   }
   new ResizeObserver(fit).observe(box); new ResizeObserver(fit).observe(say);
   addEventListener('scroll', follow, { passive: true });
-  if (!src.complete) src.addEventListener('load', draw, { once: true });
-  return { follow, watch(v) {
-    src = v;
-    const tick = () => { if (src !== v) return; draw(); v.requestVideoFrameCallback(tick); };
-    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(tick); else { v.addEventListener('seeked', draw); v.addEventListener('timeupdate', draw); }
-  } };
+  if (!src[0].complete) src[0].addEventListener('load', draw, { once: true });
+  return { follow, draw, use(...layers) { src = layers; draw(); } };
 })();
 { // A fine tooth over the backdrop, like painted card.
   const g = document.createElement('canvas'), N = g.width = g.height = 220, x = g.getContext('2d'), d = x.createImageData(N, N), R = Array.from({ length: N * N }, Math.random);
@@ -237,7 +232,6 @@ void main(){
   }
   x.putImageData(d, 0, 0); $('grain').style.background = 'url(' + g.toDataURL() + ') 0 0/160px';
 }
-// The film moves 15 days a second and runs 60 days into the next year, so a drive across New Year has no seam.
 // Where a point at the edge of the road, that far round and that high, falls on the picture (0 to 1).
 function spot(a, high) {
   const c = small.matches ? CAM.tall : CAM.wide, w = [Math.sin(a) * 4.86, -Math.cos(a) * 4.86, high];
@@ -245,71 +239,161 @@ function spot(a, high) {
   const f = unit(sub(c.t, c.p)), rt = unit([f[1], -f[0], 0]), up = [rt[1] * f[2] - rt[2] * f[1], rt[2] * f[0] - rt[0] * f[2], rt[0] * f[1] - rt[1] * f[0]], d = sub(w, c.p), z = dot(d, f);
   return [.5 + dot(d, rt) / z * c.f / 36 - c.sx, .5 - (dot(d, up) / z * c.f / 36 - c.sy) * c.w / c.h];
 }
-const PACE = 15, SPAN = 425;
-function makeRoad() {
-  let video = null, at = 0, busy = false, dirty = false, pin = null;
-  const film = () => ((doy0 + at) % 365 + 365) % 365;
-  function seek() {
-    if (!video || video.readyState < 1) return;
-    if (busy) { dirty = true; return; }
-    const t = film() / PACE + .004;
-    if (Math.abs(video.currentTime - t) < .004) return;
-    busy = true; video.currentTime = t;
+// The year is a set of frames, four to a day, kept in three layers: whole days, half days, quarters. A quick turn
+// needs only the first; the slower it goes, the more it draws. Frames are decoded ahead, in the direction it turns.
+const PACK = 8, STEPS = [1, .5, .25];
+class Reel {
+  // One encoded film: packet sizes from the index, bytes asked for in pieces, nearest first.
+  constructor(name, meta) { this.url = name; this.codec = meta.codec; this.size = meta.size; this.gop = meta.gop; this.off = [0]; for (const n of meta.pk) this.off.push(this.off[this.off.length - 1] + n); this.count = meta.pk.length; this.parts = new Map(); }
+  async bytes(g) {
+    const a = this.off[g * this.gop], b = this.off[Math.min(this.count, (g + 1) * this.gop)], C = 393216, out = new Uint8Array(b - a);
+    await Promise.all(Array.from({ length: Math.floor((b - 1) / C) - Math.floor(a / C) + 1 }, async (_, i) => {
+      const k = Math.floor(a / C) + i, s = k * C, e = Math.min(this.off[this.count], s + C);
+      if (!this.parts.has(k)) this.parts.set(k, fetch(this.url, { headers: { Range: `bytes=${s}-${e - 1}` } }).then(async r => { if (!r.ok) throw r.status; const d = new Uint8Array(await r.arrayBuffer()); return r.status === 206 ? d : d.subarray(s, e); }).catch(x => { this.parts.delete(k); throw x; }));
+      const d = await this.parts.get(k), from = Math.max(a, s), to = Math.min(b, e); out.set(d.subarray(from - s, to - s), from - a);
+    }));
+    return i => out.subarray(this.off[i] - a, this.off[i + 1] - a);
   }
+}
+class Decoder {
+  constructor() { this.jobs = Promise.resolve(); this.dec = null; this.key = ''; }
+  run(reel, g, got) {
+    return this.jobs = this.jobs.then(async () => {
+      const cut = await reel.bytes(g);
+      const key = reel.codec + reel.size;
+      if (!this.dec || this.dec.state !== 'configured' || this.key !== key) {
+        if (!this.dec || this.dec.state === 'closed') this.dec = new VideoDecoder({ output: f => this.got(f), error: () => {} });
+        this.dec.configure({ codec: reel.codec, codedWidth: reel.size[0], codedHeight: reel.size[1], hardwareAcceleration: reel.codec.startsWith('av01') ? 'prefer-software' : 'no-preference', optimizeForLatency: true }); this.key = key;
+      }
+      // A hardware decoder owns only a handful of frames and stops when they are all held: take copies and hand its own back.
+      const copies = []; this.got = reel.codec.startsWith('av01') ? f => got(Math.round(f.timestamp / 1000), f) : f => { const i = Math.round(f.timestamp / 1000); copies.push(createImageBitmap(f).then(b => got(i, b)).finally(() => f.close())); };
+      for (let i = g * reel.gop; i < Math.min(reel.count, (g + 1) * reel.gop); i++) this.dec.decode(new EncodedVideoChunk({ type: i % reel.gop ? 'delta' : 'key', timestamp: i * 1000, data: cut(i) }));
+      await this.dec.flush(); await Promise.all(copies);
+    }).catch(x => { console.error("reel", reel.url, g, x && x.message || x); });
+  }
+}
+class YearFilm {
+  constructor(cv, reels) { this.cv = cv; this.cx = cv.getContext('2d', { alpha: false }); this.reels = reels; this.dec = new Decoder(); this.hold = new Map(); this.busy = 0; this.asked = new Set(); this.shown = -1; this.most = reels[0].codec.startsWith('av01') ? 44 : 30; [cv.width, cv.height] = reels[0].size; }
+  // Quarter index (0..1459) -> layer and frame inside it.
+  where(q) { return q % 4 === 0 ? [0, q / 4] : q % 4 === 2 ? [1, (q - 2) / 4] : [2, (q - 1) / 2]; }
+  back(l, i) { return l === 0 ? i * 4 : l === 1 ? i * 4 + 2 : i * 2 + 1; }
+  show(day, speed) {
+    const fast = Math.abs(speed) / 60, lv = fast >= .7 ? 0 : fast >= .3 ? 1 : 2, st = [4, 2, 1][lv], N = 1460, m = n => ((n % N) + N) % N, dir = speed < 0 ? -1 : 1, q = m(Math.round(day * 4 / st) * st);
+    this.at = q;
+    // Nearest frame at hand; none is drawn if it would jump the picture.
+    let best = -1, gap = 9; const far = Math.max(8, Math.abs(speed) / 60 * 12);
+    for (const k of this.hold.keys()) { let d = Math.abs(k - q); d = Math.min(d, N - d); if (d < gap) { gap = d; best = k; } }
+    let drew = false;
+    if (best >= 0 && (gap <= far) && best !== this.shown) { this.cx.drawImage(this.hold.get(best), 0, 0, this.cv.width, this.cv.height); this.shown = best; drew = true; }
+    if (this.busy < 2) {
+      const ahead = Math.max(14, Math.abs(speed) * .45 * 4), want = [];
+      for (let k = -2 * st; k <= ahead && want.length < 1; k += st) { const n = m(q + dir * k); if (this.hold.has(n)) continue; const [l, i] = this.where(n), r = this.reels[l]; if (!r) continue; const g = Math.floor(i / r.gop), id = l + ':' + g; if (!this.asked.has(id)) want.push([id, r, l, g]); }
+      for (const [id, r, l, g] of want) {
+        this.busy++; this.asked.add(id);
+        this.dec.run(r, g, (i, f) => { const n = this.back(l, i); this.hold.get(n)?.close(); this.hold.set(n, f); }).then(() => { this.busy--; this.asked.delete(id); this.trim(); });
+      }
+    }
+    return drew;
+  }
+  trim() {
+    const N = 1460, d = k => { const x = Math.abs(k - this.at); return Math.min(x, N - x); };
+    if (this.hold.size <= this.most) return;
+    for (const k of [...this.hold.keys()].sort((a, b) => d(b) - d(a)).slice(0, this.hold.size - this.most)) { this.hold.get(k).close(); this.hold.delete(k); }
+  }
+}
+// Daisy lives in her own small film, colour above and shape below, so she keeps moving when the model does not.
+class Cat {
+  constructor(cv, reels) {
+    this.cv = cv; this.reels = reels; this.dec = new Decoder(); this.run = { runr: [], runl: [] }; this.next = new Map(); this.f = 0; this.k = 0; this.stride = 0; this.last = null; this.dir = 'runr'; this.key = '';
+    const [w, h] = reels.play.size; cv.width = w; cv.height = h / 2;
+    const gl = this.gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return;
+    const sh = (t, c) => { const o = gl.createShader(t); gl.shaderSource(o, c); gl.compileShader(o); return o; }, p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 q;void main(){q=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 q;uniform sampler2D s;uniform float k;uniform float px;
+void main(){float y=clamp(q.y,px,1.-px);vec3 c=texture2D(s,vec2(q.x,y*.5)).rgb;float a=clamp((texture2D(s,vec2(q.x,.5+y*.5)).r-.02)/.96,0.,1.);gl_FragColor=vec4(min(c,vec3(a)),a)*k;}`));
+    gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    this.uk = gl.getUniformLocation(p, 'k'); gl.uniform1f(gl.getUniformLocation(p, 'px'), 2 / h);
+    this.tex = [0, 1].map(() => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); return t; });
+    this.inTex = [null, null]; gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.viewport(0, 0, w, h / 2);
+    this.feed(); this.dec.run(reels.runr, 0, (i, f) => { this.run.runr[i] = f; }); 
+  }
+  // The play film is decoded a second or so ahead and goes round.
+  feed() {
+    const r = this.reels.play, G = Math.ceil(r.count / r.gop), g0 = Math.floor(this.f / r.gop);
+    for (const d of [0, 1]) { const g = (g0 + d) % G; if (this.next.has(g)) continue; const got = []; this.next.set(g, got); this.dec.run(r, g, (i, f) => { if (this.next.get(g) !== got) return f.close(); got[i % r.gop] = f; }); }
+    for (const [g, fs] of this.next) if (g !== g0 && g !== (g0 + 1) % G) { fs.forEach(f => f.close()); this.next.delete(g); }
+  }
+  leap() { if (this.k < .1 && (this.f < 85 || this.f > 170)) this.f = 100; }
+  tick(at, speed, dt, still) {
+    if (!this.gl) return false;
+    const r = this.reels.play, moving = !still && Math.abs(speed) > 5;
+    if (moving) { this.quiet = 0; this.dir = speed < 0 ? 'runl' : 'runr'; if (this.last !== null) { let d = at - this.last; this.stride += Math.abs(d) / 15 * 32; } } else this.quiet = (this.quiet || 0) + dt;
+    this.last = at;
+    if (moving && speed < 0 && !this.asked) { this.asked = true; this.dec.run(this.reels.runl, 0, (i, f) => { this.run.runl[i] = f; }); }
+    const run = moving || (this.quiet < 90 && this.k > 0), was = this.k;
+    this.k = Math.max(0, Math.min(1, this.k + (run && this.run[this.dir].length === 32 ? dt : -dt) / 150));
+    if (was === 1 && this.k < 1) this.f = 166;  // she pulls up on her feet, looks round and sits
+    if (!still && this.k < 1) this.f = (this.f + dt * .03) % r.count;
+    this.feed();
+    const pf = Math.floor(this.f), a = this.k < 1 ? this.next.get(Math.floor(pf / r.gop))?.[pf % r.gop] : null, b = this.k > 0 ? this.run[this.dir][Math.floor(this.stride) % 32] : null;
+    if ((this.k < 1 && !a) || (this.k > 0 && !b)) { if (!a && !b) return false; }
+    const key = (a ? pf : '-') + '/' + (b ? this.dir + Math.floor(this.stride) % 32 : '-') + '/' + this.k; if (key === this.key) return false; this.key = key;
+    const gl = this.gl; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    [[a, a && b ? 1 - this.k : 1], [b, a && b ? this.k : 1]].forEach(([f, k], i) => { if (!f) return; gl.bindTexture(gl.TEXTURE_2D, this.tex[i]); if (this.inTex[i] !== f) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f); this.inTex[i] = f; } gl.uniform1f(this.uk, k); gl.drawArrays(gl.TRIANGLES, 0, 3); });
+    return true;
+  }
+}
+function makeRoad() {
+  const TURN = 30; // days a second between two signs
+  let film = null, cat = null, at = 0, pin = null, mode = 'rest', want = 0, v = 0, top = TURN, last = 0, turnN = 0, shot = 0, sig = 0;
+  const canvas = $('year'), catcv = $('cat');
   function place() {
     const el = $('pin');
     if (!pin) { el.style.opacity = 0; return; }
-    const a = (pin.due - at) * Math.PI * 2 / 365, [u, v] = spot(a, 1.75);
-    el.style.left = u * 100 + '%'; el.style.top = v * 100 + '%';
-    el.style.opacity = Math.cos(a) > -.1 ? 1 : 0;
+    const a = (pin.due - at) * Math.PI * 2 / 365, [u, w] = spot(a, 1.75);
+    el.style.left = u * 100 + '%'; el.style.top = w * 100 + '%'; el.style.opacity = Math.cos(a) > -.1 ? 1 : 0;
   }
   async function load() {
-    if (navigator.connection?.saveData) return;
-    const v = document.createElement('video');
-    v.muted = v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
-    v.src = small.matches ? 'tall.mp4' : 'big.mp4';
-    v.addEventListener('seeked', () => { busy = false; box.classList.add('on'); if (dirty) { dirty = false; seek(); } });
-    v.addEventListener('loadeddata', () => { box.querySelector('video')?.remove(); $('film').insertBefore(v, $('pin')); video = v; busy = false; pane.watch(v); seek(); ready(); }, { once: true });
+    const n = ++turnN, kind = small.matches ? 'tall' : 'big';
+    if (!window.VideoDecoder) return;
+    const idx = await (await fetch(kind + '.json')).json();
+    let set = null;
+    for (const s of idx) { try { if ((await VideoDecoder.isConfigSupported({ codec: s.year[0].codec, codedWidth: s.year[0].size[0], codedHeight: s.year[0].size[1] })).supported) { set = s; break; } } catch {} }
+    if (!set || n !== turnN) return;
+    const reel = m => new Reel(m.file, m), b = set.box;
+    film = new YearFilm(canvas, set.year.map(reel)); shot = 0;
+    if (!set.cat) return;
+    Object.assign(catcv.style, { left: b[0] * 100 + '%', bottom: b[1] * 100 + '%', width: (b[2] - b[0]) * 100 + '%', height: (b[3] - b[1]) * 100 + '%' });
+    cat = new Cat(catcv, Object.fromEntries(Object.entries(set.cat).map(([k, m]) => [k, reel(m)])));
   }
-  small.addEventListener('change', load);
-  load();
-  let want = 0, glide = 0, last = 0, run = 0, pace = 0, chasing = false;
-  const put = n => { at = n; seek(); place(); show(n); };
-  // Constant speed towards the target; under the finger it keeps up one to one.
-  function step(t) {
-    const most = pace * Math.min(50, t - last || 16) / 1000, gap = want - at; last = t;
-    put(Math.abs(gap) <= most ? want : at + Math.sign(gap) * most);
-    glide = at === want ? 0 : requestAnimationFrame(step);
+  small.addEventListener('change', load); load();
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(50, Math.max(0, t - last)); last = t; if (!dt) return;
+    const was = at;
+    if (mode === 'go') {
+      // Steady speed, with a short start and a soft stop.
+      const gap = want - at, d = Math.sign(gap), cap = Math.min(top, Math.sqrt(2 * top / .32 * Math.abs(gap)) + 1.2), s = Math.min(cap, Math.abs(v) + top / .22 * dt / 1000); v = d * s;
+      if (Math.abs(gap) <= s * dt / 1000 || !gap) { at = want; v = 0; mode = 'rest'; } else at += v * dt / 1000;
+    } else if (mode === 'hand') {
+      // The model follows the finger within a frame or two: pointer events do not come at even intervals.
+      at += (want - at) * (1 - Math.exp(-dt / 22)); v = v * .7 + (at - was) / dt * 1000 * .3;
+    } else if (mode === 'spin') { at += v * dt / 1000; v *= Math.exp(-dt / 380); if (Math.abs(v) < 1.5) { v = 0; mode = 'rest'; } want = at; } else v = 0;
+    if (at !== was) { place(); show(at); }
+    let drew = false;
+    if (film) { drew = film.show(((doy0 + at) % 365 + 365) % 365, v); if (drew && !shot) { shot = 1; box.classList.add('on'); pane.use(canvas, cat && catcv); ready(); } }
+    const c = cat && shot ? cat.tick(at, v, dt, calm) : false;
+    if (drew || (c && (sig++ % 2 === 0))) pane.draw();
   }
-  const halt = () => { cancelAnimationFrame(run); cancelAnimationFrame(glide); run = glide = 0; chasing = false; if (video && !video.paused) video.pause(); };
+  requestAnimationFrame(frame);
   return {
-    pos: () => at,
-    go(n, speed = 900) { halt(); want = n; if (calm) return put(n); pace = speed; last = performance.now(); glide = requestAnimationFrame(step); },
-    stop() { halt(); want = at; },
-    set(n) { want = n; put(n); },
-    spin(v) {
-      halt(); if (calm) return;
-      let t0 = performance.now();
-      const slow = t => {
-        const dt = Math.min(50, Math.max(0, t - t0)); t0 = t;
-        put(at + v * dt / 1000); want = at; v *= Math.exp(-dt / 320);
-        run = Math.abs(v) > 2 ? requestAnimationFrame(slow) : 0;
-      };
-      if (Math.abs(v) > 4) run = requestAnimationFrame(slow);
-    },
-    // Forward, the film itself plays, at one steady speed.
-    play(to) {
-      const from = at, start = film(), rate = Math.min(8, Math.max(2, (to - from) / PACE / 2.4));
-      if (!video || calm || to <= from || start + to - from > SPAN - 1) return this.go(to, PACE * rate);
-      halt(); video.playbackRate = rate;
-      const tick = () => {
-        at = Math.min(to, from + Math.max(0, video.currentTime * PACE - start)); want = at; place(); show(at);
-        if (at >= to) { halt(); return put(to); }
-        run = requestAnimationFrame(tick);
-      };
-      const begin = () => { video.play().then(() => { run = requestAnimationFrame(tick); }, () => this.go(to, PACE)); };
-      if (Math.abs(video.currentTime - start / PACE) > .05) { video.addEventListener('seeked', begin, { once: true }); video.currentTime = start / PACE + .004; } else begin();
-    },
+    pos: () => at, state: () => ({ at, v, mode, shown: film?.shown, held: film?.hold.size, cat: cat && { runs: [cat.run.runr.length, cat.run.runl.length], f: cat.f, k: cat.k, stride: cat.stride } }),
+    go(n, speed = TURN) { if (calm || !shot) { at = want = n; mode = 'rest'; place(); show(n); return; } want = n; top = speed; mode = 'go'; },
+    play(to) { this.go(to, Math.max(TURN, Math.min(110, Math.abs(to - at) / 2.6))); },
+    stop() { mode = 'rest'; want = at; v = 0; },
+    hold() { mode = 'hand'; want = at; }, set(n) { want = n; mode = 'hand'; },
+    spin(s) { if (calm || Math.abs(s) < 4) return this.stop(); v = s; mode = 'spin'; },
+    tap(x, y) { const b = catcv.getBoundingClientRect(); if (x > b.left && x < b.right && y > b.top && y < b.bottom) cat?.leap(); },
     own() {}, ring() {}, mine(it) { pin = it; place(); }
   };
 }
@@ -362,9 +446,9 @@ cv.addEventListener('mousedown', e => e.preventDefault());
 cv.addEventListener('pointerdown', e => {
   if (e.button) return;
   const g = grab(e);
-  road.stop(); $('hint').classList.add('gone');
+  road.hold(); $('hint').classList.add('gone');
   // On the ring the hand turns it by angle; over the house, by how far it moves sideways.
-  drag = { id: e.pointerId, ring: !!g && g.r > 4 && g.r < 11, a: g && g.a, x: e.clientX, p: road.pos(), log: [[e.timeStamp, road.pos()]] };
+  drag = { id: e.pointerId, ring: !!g && g.r > 4 && g.r < 11, a: g && g.a, x: e.clientX, p: road.pos(), p0: road.pos(), t0: e.timeStamp, log: [[e.timeStamp, road.pos()]] };
   cv.setPointerCapture(e.pointerId);
 });
 cv.addEventListener('pointermove', e => {
@@ -382,7 +466,8 @@ function drop(e) {
   if (!drag || e.pointerId !== drag.id) return;
   const recent = drag.log.filter(l => e.timeStamp - l[0] < 90), a = recent[0], b = recent[recent.length - 1];
   const v = recent.length > 1 && b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) * 1000 : 0;
-  drag = null;
+  const tap = e.type === 'pointerup' && Math.abs(drag.p - drag.p0) < .4 && e.timeStamp - drag.t0 < 350; drag = null;
+  if (tap) { road.stop(); return road.tap(e.clientX, e.clientY); }
   road.spin(Math.max(-260, Math.min(260, v)));
 }
 cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
@@ -443,13 +528,13 @@ function settle() {
   if (reading !== s.it) { reading = s.it; day = -1; }
   const p = road.pos(), ahead = wrap(s.n - p);
   if (ahead < .5 || ahead > 364.5) return show(p, true);
-  if (ahead <= 200) road.play(p + ahead); else road.go(p + ahead - 365, Math.max(40, (365 - ahead) / 2));
+  if (ahead <= 200) road.play(p + ahead); else road.play(p + ahead - 365);
 }
 new ResizeObserver(lay).observe($('main')); addEventListener('resize', lay); lay(); raise();
 window.__stops = () => stops;
 for (const ev of ['wheel', 'touchmove', 'keydown']) addEventListener(ev, e => { if (!box.contains(e.target) || ev === 'wheel') byHand = false; }, { passive: true });
 addEventListener('scroll', () => { if (scrollY > 20) $('hint').classList.add('gone'); clearTimeout(rest); rest = setTimeout(settle, 160); }, { passive: true });
-window.__drive = drive;
+window.__drive = drive; window.__road = road;
 </script>
 </body>
 </html>
