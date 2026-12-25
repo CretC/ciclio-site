@@ -166,6 +166,8 @@ section p{font-size:19px;margin:20px 0 0;max-width:30em}
 .note{background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-size:15px;line-height:1.35;animation:in .28s cubic-bezier(.2,.9,.3,1.2)}
 .note b{display:block;font-size:16px}.note.still{animation:none}
 @keyframes in{from{transform:translateY(-14px) scale(.96);opacity:0}}
+.turn{z-index:1;position:fixed;top:50%;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:#fff;box-shadow:0 8px 20px #0b154055;cursor:pointer;display:grid;place-items:center;transition:opacity .2s;touch-action:manipulation}
+.turn svg{width:26px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.turn:active{transform:scale(.94)}#back{left:56vw}#next{right:max(24px,calc((100vw - 1560px)/2))}
 .hint{position:fixed;right:max(24px,calc((100vw - 1560px)/2));bottom:100px;margin:0;font-weight:600;pointer-events:none;background:var(--ink);padding:8px 14px;border-radius:10px;transition:opacity .3s}.hint.gone{opacity:0}
 .cost{width:auto;margin:0}
 /* The form is one more sign of the model: enamel board, steel post, planted at the edge of the road. */
@@ -220,6 +222,7 @@ form .btn{grid-column:1/-1;justify-content:center}
  .dock::before{content:'';position:absolute;z-index:-1;inset:-26px -20px -12px;background:linear-gradient(#3f5cc000,#3f5cc0 34%);pointer-events:none}.note{padding:9px 13px;margin:0}.note+.note{display:none}
  #glass{background:#2a479fee}
  .hero p{margin-top:8px;max-width:none}.hero .own{margin-top:10px}.own legend{position:absolute;left:-9999px}.act{margin-top:10px}.hero .act span{font-size:15px}
+ .turn{top:auto;bottom:212px;width:48px;height:48px;margin:0}#back{left:10px}#next{right:10px}
  .hint{left:50%;right:auto;bottom:160px;transform:translateX(-50%);white-space:nowrap;font-size:15px}
  .step{min-height:66svh}.flow{padding:7svh 0}.list dd,.list{font-size:17px}.sign .board{padding:14px;border-width:5px}.sign .btn{min-height:50px}.sum{font-size:clamp(34px,10.5vw,54px)}
  .end{min-height:0;padding-bottom:max(100vw,60svh)}.end img{display:none}
@@ -230,7 +233,7 @@ form .btn{grid-column:1/-1;justify-content:center}
 .skip{position:absolute;left:-9999px;z-index:4}.skip:focus{left:12px;top:12px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:10px}
 .top .en{min-width:44px;min-height:44px;display:grid;place-items:center}
 /* No frame decoding here (Firefox on Android, most iPhones): the model is a picture, so nothing asks to be turned. */
-.still~.hint,.still #pin{display:none}.still{cursor:default!important}
+.still~.turn,.still~.hint,.still #pin{display:none}.still{cursor:default!important}
 </style>
 </head>
 <body>
@@ -270,6 +273,7 @@ form .btn{grid-column:1/-1;justify-content:center}
  <section class="part end" data-at="start"><div id="last" class="ride"><h2>Începe cu primul termen care îți vine în minte</h2><div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=app.ciclio">Instalează din Google Play</a><img src="img/qr-play.svg" width="148" height="148" alt="Cod QR spre Ciclio în Google Play"></div><p class="fine">Sumele au fost verificate în octombrie–decembrie 2026 și se schimbă odată cu legea. Termenele de pe drum sunt un exemplu.</p><footer class="fine links"><a href="noutati/">Noutăți</a> <a href="ghid/">Ghid</a> <a href="confidentialitate/">Confidențialitate</a> <a href="termeni/">Termeni</a> <a href="stergere-cont/">Ștergerea contului</a> <a href="flote/">Flote</a> <a href="feedback/">Feedback</a> <a href="mailto:contact@ciclio.app">contact@ciclio.app</a> <span>© 2026 Ciclio, Cret Catalin Flaviu</span></footer></div></section>
 </main>
 <div class="lock" id="lock"><div id="notes"></div><div class="mine" id="mine" hidden><button type="button" class="x" id="done" aria-label="Închide">×</button><b id="what" tabindex="-1"></b><ol id="plan"></ol><button type="button" id="again">Pune alt termen</button></div></div>
+<button type="button" class="turn" id="back" aria-label="Termenul dinainte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="turn" id="next" aria-label="Termenul următor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <p class="hint" id="hint">Trage de machetă. Cu + pui termenul tău.</p>
 <div class="dock" id="dock"><a class="logo" href="#hero" aria-label="Ciclio, sus la începutul paginii"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#fff"/><g fill="none" stroke="#4B61E0" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"><path d="M716 308A288 288 0 1 0 716 716"/><path d="M392 524L488 616L664 432"/></g></svg></a><a class="btn" id="get" href="https://play.google.com/store/apps/details?id=app.ciclio">Instalează din Google Play</a><button type="button" class="plus" id="plus" data-add aria-label="Pune un termen al tău pe drum" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div>
 <div id="veil"></div>
@@ -346,6 +350,9 @@ void main(){
       if (sm) cover = Math.max(cover, Math.min((vh - 40 - y0) / 60, (y1 - vh + 130) / 60));
     }
     $('lock').style.opacity = sm && $('mine').hidden ? Math.max(0, Math.min(1, 1 - cover - signUp * 3)) : '';
+    // The arrows leave with the model when words come over it, and make room for the answer card.
+    const o = sm ? ($('mine').hidden ? Math.max(0, Math.min(1, 1 - cover - signUp * 3)) : 0) : 1;
+    for (const id of ['back', 'next']) { $(id).style.opacity = o; $(id).style.visibility = o < .3 ? 'hidden' : ''; }
     if (U) { gl.uniform2fv(U.band, bands); paint(); }
     // Until the glass is really drawn, the plain tint stays behind the words only, never over the model.
     if (cv.classList.contains('gl')) cv.style.maskImage = '';
@@ -637,6 +644,16 @@ cv.addEventListener('keydown', e => {
   const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 30, PageDown: -30 }[e.key];
   if (d) { e.preventDefault(); $('hint').classList.add('gone'); road.go(road.pos() + d, 60); }
 });
+
+// The arrows go from one deadline to the next, among the things chosen above; quick taps add up.
+let aim = null;
+function turn(way) {
+  const p = road.pos(), from = aim !== null && Math.abs(aim - p) < 200 && road.state().mode === 'go' ? aim : p;
+  const stops = (mine ? [...items, mine] : items).filter(i => i.mine || owned[i.cat]).map(i => wrap(way * (i.due - 1 - from))).filter(d => d > .5 && d < 364.5);
+  aim = from + way * (stops.length ? Math.min(...stops) : 30);
+  byHand = true; $('hint').classList.add('gone'); road.go(aim, Math.max(45, Math.abs(aim - p) * 1.1));
+}
+$('back').addEventListener('click', () => turn(-1)); $('next').addEventListener('click', () => turn(1));
 
 const KINDS = [['ITP mașină', 'auto', 'ITP', [30, 7, 1]], ['RCA', 'auto', 'RCA', [30, 7, 1]], ['Rovinietă', 'auto', 'Rovinietă', [30, 7, 1]], ['PAD, asigurarea locuinței', 'home', 'PAD', [30, 10]], ['Buletin', 'person', 'Buletin', [150, 60, 20]], ['Pașaport', 'person', 'Pașaport', [90, 30, 7]], ['Vaccin antirabic', 'pet', 'Antirabic', [14, 3, 1]]];
 KINDS.forEach((k, i) => $('kind').add(new Option(k[0], i)));
