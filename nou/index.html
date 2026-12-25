@@ -267,8 +267,7 @@ function makeRoad() {
     if (navigator.connection?.saveData) return;
     const v = document.createElement('video');
     v.muted = v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
-    // Read whole: scrubbing back and forth must not wait for the network.
-    try { v.src = URL.createObjectURL(await (await fetch(small.matches ? 'tall.mp4' : 'big.mp4')).blob()); } catch { return; }
+    v.src = small.matches ? 'tall.mp4' : 'big.mp4';
     v.addEventListener('seeked', () => { busy = false; box.classList.add('on'); if (dirty) { dirty = false; seek(); } });
     v.addEventListener('loadeddata', () => { box.querySelector('video')?.remove(); $('film').insertBefore(v, $('pin')); video = v; busy = false; pane.watch(v); seek(); ready(); }, { once: true });
   }
