@@ -144,7 +144,6 @@ a{color:inherit;text-underline-offset:3px}
 .film{position:absolute;left:0;top:50%;width:max(100vw,177.78lvh);aspect-ratio:16/9;transform:translateY(-50%);pointer-events:none}
 .film #year,.film img{position:absolute;inset:0;width:100%;height:100%}
 #cat{position:absolute}.film #year,#cat{opacity:0;transition:opacity .4s}.on #year,.on #cat{opacity:1}.on img{opacity:0;transition:opacity 0s .4s}
-#grain{position:absolute;inset:0;pointer-events:none}
 #pin{position:absolute;margin:-74px 0 0 -29px;width:58px;height:74px;opacity:0;transition:opacity .2s;filter:drop-shadow(0 6px 8px #0006)}
 #glass{position:fixed;left:0;top:0;pointer-events:none;background:linear-gradient(90deg,#2a479fee 75%,#2a479f00)}
 #glass.gl{background:none}
@@ -238,7 +237,7 @@ form .btn{grid-column:1/-1;justify-content:center}
 </head>
 <body>
 <a class="skip" href="#main">Sari la conținut</a>
-<div id="road" role="slider" tabindex="0" aria-label="Machetă: anul ca un drum în jurul casei, cu câte un indicator la fiecare termen. Se întoarce cu săgețile." aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><div class="film" id="film"><picture><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="img/an/tall.jpg"><img src="img/an/big.jpg" alt="" fetchpriority="high"></picture><canvas id="year"></canvas><canvas id="cat"></canvas><svg id="pin" viewBox="0 0 58 74"><path d="M29 72C29 72 4 45 4 28a25 25 0 0 1 50 0c0 17-25 44-25 44z" fill="#ffcb47" stroke="#161c3f" stroke-width="3"/><path d="M19 28l7 7 14-15" fill="none" stroke="#161c3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="grain"></div></div>
+<div id="road" role="slider" tabindex="0" aria-label="Machetă: anul ca un drum în jurul casei, cu câte un indicator la fiecare termen. Se întoarce cu săgețile." aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><div class="film" id="film"><picture><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="img/an/tall.jpg"><img src="img/an/big.jpg" alt="" fetchpriority="high"></picture><canvas id="year"></canvas><canvas id="cat"></canvas><svg id="pin" viewBox="0 0 58 74"><path d="M29 72C29 72 4 45 4 28a25 25 0 0 1 50 0c0 17-25 44-25 44z" fill="#ffcb47" stroke="#161c3f" stroke-width="3"/><path d="M19 28l7 7 14-15" fill="none" stroke="#161c3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <canvas id="glass" aria-hidden="true"></canvas>
 <header class="top"><a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#fff"/><g fill="none" stroke="#4B61E0" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"><path d="M716 308A288 288 0 1 0 716 716"/><path d="M392 524L488 616L664 432"/></g></svg>Ciclio</a><nav class="menu" aria-label="Pagini"><a href="./" aria-current="page">Acasă</a><a href="noutati/">Noutăți</a><a href="flote/">Flote</a><a href="feedback/">Feedback</a></nav><a class="en" id="en" href="en/" hreflang="en" lang="en" aria-label="English">EN</a></header>
 <main id="main">
@@ -319,7 +318,7 @@ void main(){
   c/=n;
   float l=dot(c,vec3(.2126,.7152,.0722));c*=l>.34?(.34+(l-.34)*.16)/l:1.;c=mix(c,vec3(.36,.46,.86),smoothstep(.3,.85,l)*.75);
   c=mix(c,vec3(.10,.20,.56),.28);
-  c+=(fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5)-.5)*.022;
+  c+=(fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5)-.5)*.004;
   gl_FragColor=vec4(c*m,m);}`));
     gl.linkProgram(p);
     if (gl.getProgramParameter(p, gl.LINK_STATUS)) {
@@ -375,15 +374,6 @@ void main(){
   if (!src[0].complete) src[0].addEventListener('load', draw, { once: true });
   return { follow, draw, use(...layers) { src = layers; draw(); } };
 })();
-{ // A fine tooth over the backdrop, like painted card.
-  const g = document.createElement('canvas'), N = g.width = g.height = 220, x = g.getContext('2d'), d = x.createImageData(N, N), R = Array.from({ length: N * N }, Math.random);
-  const at = (i, j) => R[((j + N) % N) * N + (i + N) % N];
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    const v = at(i, j) * .5 + (at(i + 1, j) + at(i, j + 1) + at(i + 1, j + 1) + at(i, j)) / 8 + (at(i >> 2, j >> 2)) * .0 - .5, k = (j * N + i) * 4;
-    d.data[k] = d.data[k + 1] = d.data[k + 2] = v > 0 ? 255 : 0; d.data[k + 3] = Math.abs(v) * 30;
-  }
-  x.putImageData(d, 0, 0); $('grain').style.background = 'url(' + g.toDataURL() + ') 0 0/160px';
-}
 // Where a point at the edge of the road, that far round and that high, falls on the picture (0 to 1).
 function spot(a, high) {
   const c = small.matches ? CAM.tall : CAM.wide, w = [Math.sin(a) * 4.86, -Math.cos(a) * 4.86, high];
