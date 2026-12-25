@@ -32,7 +32,7 @@ a{color:inherit;text-underline-offset:3px}
 main,.top{position:relative;pointer-events:none}
 main>*>*,.top>*,.step>*{pointer-events:auto}
 .top{display:flex;align-items:center;gap:28px;padding:20px var(--gut)}
-.top a{text-decoration:none;font-weight:600}.brand{font-size:24px;font-weight:800!important;margin-right:12px}
+.top a{text-decoration:none;font-weight:600}.top button{font:inherit;font-weight:600;color:#fff;background:none;border:0;padding:0;min-height:44px;cursor:pointer}.brand{font-size:24px;font-weight:800!important;margin-right:12px}
 section,.step{width:min(var(--col),46vw);margin-left:var(--gut)}
 section p{font-size:19px;margin:20px 0 0;max-width:30em}
 .hero{min-height:calc(100svh - 78px);padding-top:26px}
@@ -43,21 +43,28 @@ section p{font-size:19px;margin:20px 0 0;max-width:30em}
 .own button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .btn{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:14px;background:var(--sun);color:var(--ink);font-size:19px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
 .act{margin-top:28px;display:grid;justify-items:start;gap:12px}
-.lock{position:fixed;right:max(24px,calc((100vw - 1560px)/2));top:24px;width:318px;pointer-events:none;transition:opacity .2s}
+.lock{z-index:1;position:fixed;right:max(24px,calc((100vw - 1560px)/2));top:24px;width:318px;pointer-events:none;transition:opacity .2s}
 .note{background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-size:15px;line-height:1.35;animation:in .28s cubic-bezier(.2,.9,.3,1.2)}
 .note b{display:block;font-size:16px}.note.still{animation:none}
 @keyframes in{from{transform:translateY(-14px) scale(.96);opacity:0}}
-.hint{position:fixed;right:max(24px,calc((100vw - 1560px)/2));bottom:22px;margin:0;font-weight:600;pointer-events:none;background:var(--ink);padding:8px 14px;border-radius:10px;transition:opacity .3s}.hint.gone{opacity:0}
+.hint{position:fixed;right:max(24px,calc((100vw - 1560px)/2));bottom:100px;margin:0;font-weight:600;pointer-events:none;background:var(--ink);padding:8px 14px;border-radius:10px;transition:opacity .3s}.hint.gone{opacity:0}
 .cost{width:auto;margin:0}
-.try{height:215svh;width:auto;margin:0}
-.pinned{position:sticky;top:0;height:100svh;display:flex;align-items:center;width:min(var(--col),46vw);margin-left:var(--gut)}.pinned>*{pointer-events:auto}
 /* The form is one more sign of the model: enamel board, steel post, planted at the edge of the road. */
-.sign{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;will-change:transform}
+.sign{z-index:3;position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;will-change:transform}
 .sign i{position:absolute;left:-5px;bottom:0;width:10px;border-radius:5px;background:linear-gradient(90deg,#8f99b4,#f4f7ff 35%,#aab3c9 60%,#5f6985)}
 .sign .board{position:absolute;width:min(390px,100vw - 40px);background:#fbfcff;color:var(--ink);border:6px solid var(--sun);border-radius:26px;padding:20px;box-shadow:0 18px 34px #0b154066,inset 0 0 0 2px #fff}
+.sign h2{font-size:23px;margin:0 38px 12px 0;color:var(--ink)}.sign p{margin:10px 0 0;font-size:15px;line-height:1.35}
+.x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:var(--ink);font:400 30px/1 system-ui;cursor:pointer}
+#veil{z-index:2;position:fixed;inset:0;background:#0d1a4a;opacity:0;visibility:hidden;touch-action:none}
+/* Always at hand: install, and the plus that raises the form out of the model. */
+.dock{position:fixed;right:max(24px,calc((100vw - 1560px)/2));bottom:24px;display:flex;align-items:center;gap:12px}
+.dock .btn{box-shadow:0 8px 20px #0b154055}.dock .btn.off{visibility:hidden}
+.plus{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#fff;box-shadow:0 8px 20px #0b154055;cursor:pointer;display:grid;place-items:center}
+.plus svg{width:28px;fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}.plus:active{transform:scale(.94)}
+.mine{position:relative;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px 6px;pointer-events:auto}.mine[hidden]{display:none}.mine b{display:block;font:700 18px/1.3 Gabarito,system-ui;margin-right:36px;outline:0}
 .sign form{margin:0;grid-template-columns:minmax(0,1fr);gap:13px}
 .sign select,.sign input[type=date]{border:2px solid var(--ink);height:50px;margin-top:4px}
-#again{margin-top:16px;font:700 17px Gabarito,system-ui;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+#again{margin-top:4px;font:700 16px Gabarito,system-ui;min-height:44px;padding:0;border:0;background:none;color:#2f52b4;text-decoration:underline;cursor:pointer}
 .step{min-height:58svh;display:flex;flex-direction:column;justify-content:center}
 .step h2+p{margin-top:18px}
 .step h3{margin:0;font-size:21px;font-weight:600;line-height:1.3}
@@ -73,9 +80,9 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:1
 label{font-weight:600;font-size:16px}
 select,input[type=date]{display:block;width:100%;margin-top:6px;height:54px;font:inherit;padding:0 14px;border:0;border-radius:12px;background:#fff;color:var(--ink)}
 form .btn{grid-column:1/-1;justify-content:center}
-#plan{list-style:none;margin:18px 0 0;padding:0;width:100%}
-#plan li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:18px}
-#plan b{font-family:Gabarito;font-size:21px}
+#plan{list-style:none;margin:6px 0 0;padding:0}
+#plan li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:16px}
+#plan b{margin:0;font-size:17px}
 .end .row{display:flex;align-items:center;gap:28px;margin-top:28px}
 .end img{width:128px;background:#fff;border-radius:14px;padding:9px}
 .fine{font-size:16px!important}
@@ -85,24 +92,26 @@ form .btn{grid-column:1/-1;justify-content:center}
  h1{font-size:clamp(29px,8vw,44px)}
  .hero{padding-top:4px;min-height:calc(100svh - 58px)}
  section p{font-size:17px;margin-top:12px;max-width:none}.own{margin-top:16px;gap:6px}.own button{padding:0 9px;font-size:14px}.act{margin-top:16px;gap:6px}
- .film{width:max(140vw,64svh);left:50%;top:auto;bottom:calc(100lvh - 100svh);aspect-ratio:1;transform:translateX(-50%)}
+ .film{width:max(140vw,64svh);left:50%;top:auto;bottom:calc(100lvh - 100svh + 54px);aspect-ratio:1;transform:translateX(-50%)}
  /* The backdrop goes on above the picture: its top strip, mirrored and stretched. */
  .film::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:100%;background:url(tall.jpg) 0 0/100% 1000%;transform:scaleY(-1)}
+ .film::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:30%;background:url(tall.jpg) 0 100%/100% 1000%;transform:scaleY(-1)}
  #pin{width:38px;height:48px;margin:-48px 0 0 -19px}
- .lock{top:auto;bottom:44px;left:20px;right:20px;width:auto}.note{padding:9px 13px;margin:0}.note+.note{display:none}
- .hint{left:0;right:0;bottom:10px;text-align:center;background:none;padding:0}
- .step{min-height:66svh}.flow{padding:7svh 0}.list dd,.list{font-size:17px}.pinned{width:auto;margin:0 20px;align-items:flex-start;padding-top:7svh}.sign .board{padding:14px;border-width:5px}.sign .btn{min-height:50px}.sum{font-size:clamp(34px,10.5vw,54px)}
+ .lock{top:auto;bottom:80px;left:20px;right:20px;width:auto}.dock{left:20px;right:20px;bottom:12px;gap:10px}.dock .btn{flex:1;justify-content:center;padding:0 12px;font-size:18px}.plus{width:56px;height:56px}.act .btn,.end .btn{display:none}
+ .dock::before{content:'';position:absolute;z-index:-1;inset:-26px -20px -12px;background:linear-gradient(#3f5cc000,#3f5cc0 34%);pointer-events:none}.note{padding:9px 13px;margin:0}.note+.note{display:none}
+ .hint{left:50%;right:auto;bottom:160px;transform:translateX(-50%);white-space:nowrap;font-size:15px}
+ .step{min-height:66svh}.flow{padding:7svh 0}.list dd,.list{font-size:17px}.sign .board{padding:14px;border-width:5px}.sign .btn{min-height:50px}.sum{font-size:clamp(34px,10.5vw,54px)}
  .end{min-height:0;padding-bottom:max(100vw,60svh)}.end img{display:none}
 }
-@media(max-width:900px) and (max-height:740px){#tip{display:none}}
 @media(max-width:1px){form{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:900px) and (max-height:740px){.hint{display:none}}
 </style>
 </head>
 <body>
 <div id="road" role="slider" tabindex="0" aria-label="Machetă: anul ca un drum în jurul casei, cu câte un indicator la fiecare termen. Se întoarce cu săgețile." aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><div class="film" id="film"><picture><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="tall.jpg"><img src="big.jpg" alt="" fetchpriority="high"></picture><canvas id="year"></canvas><canvas id="cat"></canvas><svg id="pin" viewBox="0 0 58 74"><path d="M29 72C29 72 4 45 4 28a25 25 0 0 1 50 0c0 17-25 44-25 44z" fill="#ffcb47" stroke="#161c3f" stroke-width="3"/><path d="M19 28l7 7 14-15" fill="none" stroke="#161c3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="grain"></div></div>
 <canvas id="glass" aria-hidden="true"></canvas>
-<header class="top"><a class="brand" href="#hero">Ciclio</a><a class="opt" href="#cum">Cum merge</a><a class="opt" href="#cost">Cât costă o uitare</a><a class="opt" href="#termen">Încearcă</a></header>
+<header class="top"><a class="brand" href="#hero">Ciclio</a><a class="opt" href="#cum">Cum merge</a><a class="opt" href="#cost">Cât costă o uitare</a><button type="button" class="opt" data-add>Pune un termen</button></header>
 <main id="main">
  <section class="hero" id="hero" data-at="start"><div class="say ride">
   <h1>ITP, RCA, buletin, vaccinul pisicii. Ciclio te anunță înainte să expire.</h1>
@@ -123,16 +132,17 @@ form .btn{grid-column:1/-1;justify-content:center}
   <div class="step" data-at="Verificare gaz"><div class="ride"><h3>Verificarea de gaz a trecut de 2 ani</h3><p class="sum">Gazul poate fi oprit</p><small>Până se face lucrarea. <a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/269180">Procedura ANRE, art. 14^1</a></small><p class="when">Ciclio te anunță cu 30, 7 și o zi înainte. <a href="/ghid/verificare-instalatie-gaz/">Verificarea gazului: la cât timp</a></p></div></div>
   <div class="step" data-at="PAD casa mea"><div class="ride"><h3>Casa nu are PAD</h3><p class="sum">100–500 lei</p><small>Asigurarea obligatorie a locuinței. <a href="https://legislatie.just.ro/Public/DetaliiDocument/99019">Legea 260/2008, art. 29</a></small><p class="when">Ciclio te anunță cu 30 și 10 zile înainte. <a href="/ghid/asigurare-locuinta-obligatorie-pad/">PAD, pe scurt</a></p></div></div>
  </section>
- <section class="try" id="termen"><div class="pinned"><div class="ride"><h2>Pune un termen al tău pe drum</h2><p id="tip">Vezi exact în ce zile te-ar anunța Ciclio. Data rămâne în pagina asta, nu pleacă nicăieri.</p><ol id="plan" aria-live="polite"></ol><button type="button" id="again" hidden>Pune alt termen</button></div></div>
-  <div class="sign" id="sign"><i id="post"></i><div class="board"><form id="form"><label for="kind">Ce expiră<select id="kind"></select></label><label for="when">Când expiră<input id="when" type="date" required></label><button class="btn">Arată-mi pe drum</button></form></div></div></section>
  <section class="flow"><div class="ride"><h2>Și restul casei, la un loc</h2>
   <dl class="list"><div><dt>Mașina</dt><dd>ITP, RCA, CASCO, rovinietă, revizie, amenzi. Data ITP-ului ține cont de câți ani are mașina.</dd></div><div><dt>Casa</dt><dd>Asigurarea PAD, centrala, instalația de gaz, coșul de fum, impozitul.</dd></div><div><dt>Oamenii</dt><dd>Buletinul, pașaportul și permisul fiecăruia.</dd></div><div><dt>Animalele</dt><dd>Vaccinuri, deparazitare, microcip. Și cele de fermă, cu data estimată a fătării.</dd></div><div><dt>Restul</dt><dd>Garanții și orice altceva cere grijă, la intervalul tău.</dd></div></dl></div></section>
  <section class="flow"><div class="ride"><h2>Fără cont. Fără reclame. Datele stau pe telefonul tău.</h2><p>Reamintirile sunt programate chiar pe telefon, deci vin și fără internet.</p>
   <div class="faq"><details><summary>Funcționează fără cont?</summary><p>Da. Nu dai e-mail, nu te înregistrezi și nu ai nevoie de internet ca să-l folosești. Contul e opțional, doar dacă vrei aceleași date și pe alt telefon.</p></details><details><summary>Este gratuită?</summary><p>Da, se instalează și se folosește gratuit, fără reclame. Poți ține câte un bun din fiecare fel (vehicul, locuință, persoană, animal), plus oricâte alte bunuri.</p></details><details><summary>Unde stau datele mele?</summary><p>Pe telefonul tău. Fără cont, obligațiile, pozele și detaliile tale nu ajung la noi. Nu folosim unelte de analytics de la terți și nu urmărim comportamentul.</p></details><details><summary>Ce se întâmplă dacă telefonul blochează notificările?</summary><p>Ciclio verifică setările care le pot opri în tăcere: alarmele exacte, optimizarea bateriei și permisiunile. Dintr-un singur ecran vezi ce trebuie schimbat.</p></details><details><summary>Pe ce telefoane merge?</summary><p>Acum pe Android, din Google Play.</p></details></div></div></section>
  <section class="part end" data-at="start"><div id="last" class="ride"><h2>Începe cu primul termen care îți vine în minte</h2><div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=app.ciclio">Instalează din Google Play</a><img src="qr-play.svg" alt="Cod QR spre Ciclio în Google Play"></div><p class="fine">Sumele au fost verificate în octombrie–decembrie 2026 și se schimbă odată cu legea. Termenele de pe drum sunt un exemplu.</p><p class="fine links"><a href="/ghid/">Toate ghidurile</a> <a href="/noutati/">Noutăți</a> <a href="/confidentialitate/">Confidențialitate</a> <a href="/termeni/">Termeni</a> <a href="mailto:contact@ciclio.app">contact@ciclio.app</a></p></div></section>
 </main>
-<div class="lock" id="lock"><div id="notes"></div></div>
-<p class="hint" id="hint">Trage de machetă ca s-o întorci</p>
+<div class="lock" id="lock"><div id="notes"></div><div class="mine" id="mine" hidden><button type="button" class="x" id="done" aria-label="Închide">×</button><b id="what" tabindex="-1"></b><ol id="plan"></ol><button type="button" id="again">Pune alt termen</button></div></div>
+<p class="hint" id="hint">Trage de machetă. Cu + pui termenul tău.</p>
+<div class="dock" id="dock"><a class="btn" id="get" href="https://play.google.com/store/apps/details?id=app.ciclio">Instalează din Google Play</a><button type="button" class="plus" id="plus" data-add aria-label="Pune un termen al tău pe drum" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div>
+<div id="veil"></div>
+<div class="sign" id="sign" role="dialog" aria-modal="true" aria-labelledby="ask"><i id="post"></i><div class="board"><button type="button" class="x" id="shut" aria-label="Închide">×</button><h2 id="ask">Pune un termen al tău pe drum</h2><form id="form"><label for="kind">Ce expiră<select id="kind"></select></label><label for="when">Când expiră<input id="when" type="date" required></label><button class="btn">Arată-mi când mă anunță</button></form><p>Data rămâne în pagina asta.</p></div></div>
 <script type="module">
 const $ = id => document.getElementById(id);
 
@@ -203,7 +213,7 @@ void main(){
       const y0 = el === say ? -9999 : b.top - pad, y1 = b.bottom + pad; bands[k * 2] = y0; bands[k * 2 + 1] = y1; k++;
       if (sm) cover = Math.max(cover, Math.min((vh - 40 - y0) / 60, (y1 - vh + 130) / 60));
     }
-    $('lock').style.opacity = sm ? Math.max(0, Math.min(1, 1 - cover - signUp * 3)) : '';
+    $('lock').style.opacity = sm && $('mine').hidden ? Math.max(0, Math.min(1, 1 - cover - signUp * 3)) : '';
     if (U) { gl.uniform2fv(U.band, bands); paint(); }
     else cv.style.clipPath = k ? 'inset(' + Math.max(0, bands[0]) + 'px 0 ' + Math.max(0, vh - bands[1]) + 'px 0)' : 'inset(100%)';
   }
@@ -485,22 +495,24 @@ $('form').addEventListener('submit', e => {
   const k = KINDS[$('kind').value], [y, m, d] = $('when').value.split('-').map(Number), due = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) / 864e5);
   const list = k[3].filter(l => due - l >= 0);
   $('plan').replaceChildren(...list.map(l => { const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = long(dayAt(due - l)); s.textContent = before(l); li.append(b, s); return li; }));
+  $('what').textContent = list.length ? k[0] + ': te anunță pe' : k[0];
   if (!list.length) { const li = document.createElement('li'); li.textContent = 'Expiră prea curând pentru anunțurile obișnuite.'; $('plan').append(li); }
   if (due < 365 && list.length) {
     mine = { mine: true, cat: k[1], name: k[0] + ', termenul tău', due, leads: k[3] };
-    byHand = true; road?.mine(mine); plant(true); $('again').focus({ preventScroll: true }); setTimeout(() => drive(due - list[0]), calm ? 0 : 420);
-  }
+    byHand = true; road?.mine(mine); setTimeout(() => drive(due - list[0]), calm ? 0 : 420);
+  } else { mine = null; road?.mine(null); byHand = true; }
+  card(true); ask(false);
 });
 own();
 // One opening move, once the film is in: drive to the next reminder of the car.
 const first = items.filter(i => i.cat === 'auto')[0], stopAt = first.due - first.leads[1];
 show(0);
 ready = () => { ready = () => {}; if (day === 0 && scrollY < 20) drive(stopAt); else if (scrollY >= 20) settle(); };
-// The form stands up from the road as you reach it and folds back when you go on, or once it is filled in.
-let planted = 0, fold = 0;
+// The plus raises the form out of the road; closing it, or going on with the page, folds it back.
+let asking = false, lift = 0, fold = 0;
 function raise() {
-  const el = $('sign'), vh = innerHeight, y = -$('termen').getBoundingClientRect().top / vh, ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-  signUp = Math.min(ease((y + .5) / .48), ease((1.1 - y) / .25)) * (1 - ease(planted));
+  const el = $('sign'), ease = x => x * x * (3 - 2 * x); signUp = ease(lift);
+  $('veil').style.cssText = 'opacity:' + signUp * .5 + ';visibility:' + (signUp > .01 ? 'visible' : 'hidden');
   el.style.visibility = signUp > .01 ? 'visible' : 'hidden';
   if (signUp <= .01) return;
   const F = $('film').getBoundingClientRect(), [u, v] = spot(small.matches ? .34 : .36, 0), x = F.left + u * F.width, foot = F.top + v * F.height;
@@ -508,14 +520,30 @@ function raise() {
   $('post').style.height = post + 'px'; board.style.left = left + 'px'; board.style.bottom = post - 6 + 'px';
   el.style.transform = 'translate(' + x + 'px,' + foot + 'px) scale(' + (.06 + .94 * signUp) + ',' + signUp + ')';
 }
-function plant(on) {
-  cancelAnimationFrame(fold); const from = planted, to = on ? 1 : 0, t0 = performance.now();
-  const f = t => { const k = calm ? 1 : Math.min(1, Math.max(0, t - t0) / 520); planted = from + (to - from) * k; raise(); pane.follow(); if (k < 1) fold = requestAnimationFrame(f); };
+function ask(on) {
+  if (asking === on) return; asking = on;
+  cancelAnimationFrame(fold); const from = lift, to = on ? 1 : 0, t0 = performance.now();
+  const f = t => { const k = calm ? 1 : Math.min(1, Math.max(0, t - t0) / 360); lift = from + (to - from) * k; raise(); pane.follow(); if (k < 1) fold = requestAnimationFrame(f); else if (on) $('kind').focus({ preventScroll: true }); };
   fold = requestAnimationFrame(f);
-  $('again').hidden = !on; $('tip').hidden = on; if (!on) $('plan').replaceChildren();
+  if (on) { card(false); $('hint').classList.add('gone'); from0 = scrollY; } else (($('mine').hidden) ? $('plus') : $('what')).focus({ preventScroll: true });
 }
-$('again').addEventListener('click', () => { plant(false); $('kind').focus({ preventScroll: true }); });
-addEventListener('scroll', raise, { passive: true }); addEventListener('resize', raise); new ResizeObserver(raise).observe($('film'));
+function card(on) { $('mine').hidden = !on; $('notes').hidden = on; from0 = scrollY; pane.follow(); }
+let from0 = 0;
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => ask(true)));
+$('again').addEventListener('click', () => ask(true)); $('done').addEventListener('click', () => { card(false); $('plus').focus({ preventScroll: true }); });
+$('shut').addEventListener('click', () => ask(false)); $('veil').addEventListener('click', () => ask(false));
+$('sign').addEventListener('keydown', e => {
+  if (e.key === 'Escape') return ask(false);
+  if (e.key !== 'Tab') return;
+  const f = [...$('sign').querySelectorAll('button,select,input')], a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+});
+addEventListener('scroll', () => { if (Math.abs(scrollY - from0) < 60) return; if (asking) ask(false); if (!$('mine').hidden) card(false); }, { passive: true });
+$('veil').addEventListener('wheel', () => ask(false), { passive: true });
+// One install button is always in sight: the floating one steps back only while another is on screen.
+const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); $('get').classList.toggle('off', seen.size > 0); }, { threshold: .98 });
+document.querySelectorAll('main .btn').forEach(b => io.observe(b));
+addEventListener('resize', raise); new ResizeObserver(raise).observe($('film'));
 // While the page moves, the model stands still. Once you have stopped at another sign, it turns to it, the short way.
 let byHand = false, rest = 0, stops = [];
 function lay() {
