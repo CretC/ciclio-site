@@ -147,6 +147,7 @@ a{color:inherit;text-underline-offset:3px}
 #pin{position:absolute;margin:-74px 0 0 -29px;width:58px;height:74px;opacity:0;transition:opacity .2s;filter:drop-shadow(0 6px 8px #0006)}
 #glass{position:fixed;left:0;top:0;pointer-events:none;background:linear-gradient(90deg,#2a479fee 75%,#2a479f00)}
 #glass.gl{background:none}
+#lines{position:fixed;left:0;top:0;pointer-events:none;fill:none;stroke:#fff}
 main,.top{position:relative;pointer-events:none}
 main>*>*,.top>*,.step>*{pointer-events:auto}
 .top{display:flex;align-items:center;gap:28px;padding:20px var(--gut)}
@@ -238,7 +239,7 @@ form .btn{grid-column:1/-1;justify-content:center}
 <body>
 <a class="skip" href="#main">Sari la conținut</a>
 <div id="road" role="slider" tabindex="0" aria-label="Machetă: anul ca un drum în jurul casei, cu câte un indicator la fiecare termen. Se întoarce cu săgețile." aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><div class="film" id="film"><picture><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="img/an/tall.jpg"><img src="img/an/big.jpg" alt="" fetchpriority="high"></picture><canvas id="year"></canvas><canvas id="cat"></canvas><svg id="pin" viewBox="0 0 58 74"><path d="M29 72C29 72 4 45 4 28a25 25 0 0 1 50 0c0 17-25 44-25 44z" fill="#ffcb47" stroke="#161c3f" stroke-width="3"/><path d="M19 28l7 7 14-15" fill="none" stroke="#161c3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-<canvas id="glass" aria-hidden="true"></canvas>
+<canvas id="glass" aria-hidden="true"></canvas><svg id="lines" aria-hidden="true"></svg>
 <header class="top"><a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#fff"/><g fill="none" stroke="#4B61E0" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"><path d="M716 308A288 288 0 1 0 716 716"/><path d="M392 524L488 616L664 432"/></g></svg>Ciclio</a><nav class="menu" aria-label="Pagini"><a href="./" aria-current="page">Acasă</a><a href="noutati/">Noutăți</a><a href="flote/">Flote</a><a href="feedback/">Feedback</a></nav><a class="en" id="en" href="en/" hreflang="en" lang="en" aria-label="English">EN</a></header>
 <main id="main">
  <section class="hero" id="hero" data-at="start"><div class="say ride">
@@ -296,7 +297,7 @@ let road = null, day = -1, mine = null;
 const box = $('road'), small = matchMedia('(max-width:900px),(max-aspect-ratio:1/1)');
 const CAM = { wide: { p: [0, -29, 13.2], t: [0, -.2, .1], f: 73.6, sx: -.165, sy: 0, w: 1920, h: 1080 }, tall: { p: [0, -30, 14.5], t: [0, -.2, .5], f: 66, sx: 0, sy: 0, w: 1080, h: 1080 } };
 let signUp = 0;
-// Satin glass over the same film: smooth, a 28% tint, and only the brightest parts behind it held down so white text stays readable.
+// Satin glass over the same film: smooth, a 38% tint, and only the brightest parts behind it held down so white text stays readable.
 const pane = (() => {
   const cv = $('glass'), film = $('film'), say = document.querySelector('.say'), rides = [...document.querySelectorAll('.ride')], bands = new Float32Array(12);
   const gl = cv.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
@@ -317,7 +318,7 @@ void main(){
   for(int i=-4;i<=4;i++)for(int j=-4;j<=4;j++){vec2 k=vec2(float(i),float(j));float g=exp(-dot(k,k)/7.);c+=at(p+k*t)*g;n+=g;}
   c/=n;
   float l=dot(c,vec3(.2126,.7152,.0722));c*=l>.34?(.34+(l-.34)*.16)/l:1.;c=mix(c,vec3(.36,.46,.86),smoothstep(.3,.85,l)*.75);
-  c=mix(c,vec3(.10,.20,.56),.28);
+  c=mix(c,vec3(.10,.20,.56),.38);
   c+=(fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5)-.5)*.004;
   gl_FragColor=vec4(c*m,m);}`));
     gl.linkProgram(p);
@@ -374,6 +375,20 @@ void main(){
   if (!src[0].complete) src[0].addEventListener('load', draw, { once: true });
   return { follow, draw, use(...layers) { src = layers; draw(); } };
 })();
+// The thin circles of our covers and posts, over the glass and around the model, never across it.
+{
+  const draw = () => {
+    const sm = small.matches, W = innerWidth, H = box.clientHeight, u = Math.max(W, H), b = $('film').getBoundingClientRect(), svg = $('lines');
+    const oval = (x, y, rx, ry, more = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${more}/>`;
+    const model = (sm ? [[.5, .6, .475, .25], [.5, .45, .27, .18]] : [[.665, .6, .4, .42], [.675, .37, .26, .32]]).map(e => oval(b.left + e[0] * b.width, b.top + e[1] * b.height, e[2] * b.width, e[3] * b.height)).join('');
+    const rings = (sm ? [[1.02, .3, .36, .2], [0, 1, .3, .2], [.1, -.02, .2, .16]] : [[.98, .1, .36, .2], [.04, 1.02, .24, .2], [.36, -.2, .2, .16]]).map(e => oval(e[0] * W, e[1] * H, e[2] * u, e[2] * u, ` stroke-opacity="${e[3]}"`)).join('');
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.style.strokeWidth = sm ? 1.4 : 2;
+    // On a wide screen the left half is glass with words on it, so the circles may run over the blurred model there.
+    svg.innerHTML = `<filter id="soft"><feGaussianBlur stdDeviation="8"/></filter><mask id="free" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}" stroke="none"><rect width="${W}" height="${H}" fill="#fff"/><g filter="url(#soft)">${model}</g>${sm ? '' : `<rect width="${W * .44}" height="${H}" fill="#fff" filter="url(#soft)"/>`}</mask><g mask="url(#free)">${rings}</g>`;
+    svg.querySelector('mask g').setAttribute('fill', '#000');
+  };
+  new ResizeObserver(draw).observe(box);
+}
 // Where a point at the edge of the road, that far round and that high, falls on the picture (0 to 1).
 function spot(a, high) {
   const c = small.matches ? CAM.tall : CAM.wide, w = [Math.sin(a) * 4.86, -Math.cos(a) * 4.86, high];
