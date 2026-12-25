@@ -42,3 +42,7 @@ body { overflow-x: clip; }
   .menu { order: 4; flex-basis: 100%; margin: 0 -10px; }
   .menu a { padding: 9px 10px; }
 }
+@media (max-width: 440px) {
+  .menu { gap: 0; margin: 0 -7px; flex-wrap: wrap; }
+  .menu a { padding: 10px 7px; font-size: 15px; }
+}

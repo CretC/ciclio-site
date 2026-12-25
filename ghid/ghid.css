@@ -69,3 +69,15 @@ footer a { color: var(--muted); }
 .votebtns { display: flex; gap: 10px; }
 .votebtns button { font: inherit; font-size: 0.95em; font-weight: 700; min-height: 48px; min-width: 72px; padding: 8px 20px; border-radius: 14px; border: 2px solid var(--field-line); background: var(--field); color: var(--accent-soft); cursor: pointer; }
 .votenote { flex-basis: 100%; margin: 0; font-size: 0.82em; color: var(--muted); }
+
+/* Search on the guide's first page (search.js). */
+.search { margin-top: 24px; }
+.search[hidden], .guides li[hidden], .none[hidden] { display: none; }
+.search label { display: block; font-weight: 700; }
+.search input { display: block; width: 100%; margin-top: 8px; min-height: 52px; padding: 0 16px; font: inherit; color: var(--fg); background: var(--field); border: 2px solid var(--field-line); border-radius: 14px; }
+.search input::placeholder { color: var(--hint); }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.topics button { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 2px solid var(--field-line); background: var(--field); color: var(--accent-soft); cursor: pointer; }
+.topics button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.search #found { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+.search ~ .guides { margin-top: 12px; }
