@@ -386,16 +386,26 @@ function spot(a, high) {
 }
 // The year is a set of frames, four to a day, kept in three layers: whole days, half days, quarters. A quick turn
 // needs only the first; the slower it goes, the more it draws. Frames are decoded ahead, in the direction it turns.
-const PACK = 8, STEPS = [1, .5, .25];
+const CUT = 196608, PACK = 8, STEPS = [1, .5, .25];
 class Reel {
   // One encoded film: packet sizes from the index, bytes asked for in pieces, nearest first.
   constructor(name, meta) { this.url = 'img/an/' + name; this.codec = meta.codec; this.size = meta.size; this.gop = meta.gop; this.off = [0]; for (const n of meta.pk) this.off.push(this.off[this.off.length - 1] + n); this.count = meta.pk.length; this.parts = new Map(); }
+  part(k) {
+    const s = k * CUT, e = Math.min(this.off[this.count], s + CUT);
+    if (!this.parts.has(k)) this.parts.set(k, fetch(this.url, { headers: { Range: `bytes=${s}-${e - 1}` } }).then(async r => { if (!r.ok) throw r.status; const d = new Uint8Array(await r.arrayBuffer()); return r.status === 206 ? d : d.subarray(s, e); }).catch(x => { this.parts.delete(k); throw x; }));
+    return this.parts.get(k);
+  }
+  // Fetches the days ahead before they are needed, two pieces at a time: on mobile data the first turn used to wait for them.
+  async ahead(day, days) {
+    const all = Math.ceil(this.off[this.count] / CUT), piece = d => Math.floor(this.off[((Math.round(d) % this.count) + this.count) % this.count] / CUT), list = [];
+    for (let d = -4; d < days; d += 2) { const k = piece(day + d); if (!list.includes(k)) list.push(k); if (list.length === all) break; }
+    try { while (list.length) await Promise.all(list.splice(0, 2).map(k => this.part(k))); } catch { /* asked again when the turn gets there */ }
+  }
   async bytes(g) {
-    const a = this.off[g * this.gop], b = this.off[Math.min(this.count, (g + 1) * this.gop)], C = 393216, out = new Uint8Array(b - a);
-    await Promise.all(Array.from({ length: Math.floor((b - 1) / C) - Math.floor(a / C) + 1 }, async (_, i) => {
-      const k = Math.floor(a / C) + i, s = k * C, e = Math.min(this.off[this.count], s + C);
-      if (!this.parts.has(k)) this.parts.set(k, fetch(this.url, { headers: { Range: `bytes=${s}-${e - 1}` } }).then(async r => { if (!r.ok) throw r.status; const d = new Uint8Array(await r.arrayBuffer()); return r.status === 206 ? d : d.subarray(s, e); }).catch(x => { this.parts.delete(k); throw x; }));
-      const d = await this.parts.get(k), from = Math.max(a, s), to = Math.min(b, e); out.set(d.subarray(from - s, to - s), from - a);
+    const a = this.off[g * this.gop], b = this.off[Math.min(this.count, (g + 1) * this.gop)], out = new Uint8Array(b - a);
+    await Promise.all(Array.from({ length: Math.floor((b - 1) / CUT) - Math.floor(a / CUT) + 1 }, async (_, i) => {
+      const k = Math.floor(a / CUT) + i, s = k * CUT, e = Math.min(this.off[this.count], s + CUT);
+      const d = await this.part(k), from = Math.max(a, s), to = Math.min(b, e); out.set(d.subarray(from - s, to - s), from - a);
     }));
     return i => out.subarray(this.off[i] - a, this.off[i + 1] - a);
   }
@@ -428,6 +438,7 @@ class YearFilm {
     // Nearest frame at hand; none is drawn if it would jump the picture.
     let best = -1, gap = 9; const far = Math.max(8, Math.abs(speed) / 60 * 12);
     for (const k of this.hold.keys()) { let d = Math.abs(k - q); d = Math.min(d, N - d); if (d < gap) { gap = d; best = k; } }
+    this.late = gap > Math.max(6, Math.abs(speed) / 60 * 6);
     let drew = false;
     if (best >= 0 && (gap <= far) && best !== this.shown) { this.cx.drawImage(this.hold.get(best), 0, 0, this.cv.width, this.cv.height); this.shown = best; drew = true; }
     if (this.busy < 2) {
@@ -490,7 +501,7 @@ void main(){float y=clamp(q.y,px,1.-px);vec3 c=texture2D(s,vec2(q.x,y*.5)).rgb;f
 }
 function makeRoad() {
   const TURN = 30; // days a second between two signs
-  let film = null, cat = null, at = 0, pin = null, mode = 'rest', want = 0, v = 0, top = TURN, last = 0, turnN = 0, shot = 0, sig = 0;
+  let film = null, cat = null, at = 0, pin = null, mode = 'rest', want = 0, v = 0, top = TURN, last = 0, turnN = 0, shot = 0, ease = 1, sig = 0;
   const canvas = $('year'), catcv = $('cat');
   function place() {
     const el = $('pin');
@@ -508,6 +519,9 @@ function makeRoad() {
     if (!set) return box.classList.add('still');
     const reel = m => new Reel(m.file, m), b = set.box;
     film = new YearFilm(canvas, set.year.map(reel)); shot = 0;
+    // The next four months at once; the rest of the year when someone starts to use the page.
+    const whole = film.reels[0], here = () => ((doy0 + at) % 365 + 365) % 365;
+    if (!navigator.connection?.saveData) { whole.ahead(here(), 120); for (const e of ['pointerdown', 'scroll', 'keydown']) addEventListener(e, () => whole.ahead(here(), 365), { once: true, passive: true }); }
     if (!set.cat) return;
     Object.assign(catcv.style, { left: b[0] * 100 + '%', bottom: b[1] * 100 + '%', width: (b[2] - b[0]) * 100 + '%', height: (b[3] - b[1]) * 100 + '%' });
     cat = new Cat(catcv, Object.fromEntries(Object.entries(set.cat).map(([k, m]) => [k, reel(m)])));
@@ -517,14 +531,16 @@ function makeRoad() {
     requestAnimationFrame(frame);
     const dt = Math.min(50, Math.max(0, t - last)); last = t; if (!dt) return;
     const was = at;
+    // Pictures not here yet: slow down gently instead of jumping when they come.
+    ease += ((film && shot && film.late ? .12 : 1) - ease) * (1 - Math.exp(-dt / 90));
     if (mode === 'go') {
       // Steady speed, with a short start and a soft stop.
       const gap = want - at, d = Math.sign(gap), cap = Math.min(top, Math.sqrt(2 * top / .32 * Math.abs(gap)) + 1.2), s = Math.min(cap, Math.abs(v) + top / .22 * dt / 1000); v = d * s;
-      if (Math.abs(gap) <= s * dt / 1000 || !gap) { at = want; v = 0; mode = 'rest'; } else at += v * dt / 1000;
+      if (Math.abs(gap) <= s * dt / 1000 || !gap) { at = want; v = 0; mode = 'rest'; } else at += v * ease * dt / 1000;
     } else if (mode === 'hand') {
       // The model follows the finger within a frame or two: pointer events do not come at even intervals.
       at += (want - at) * (1 - Math.exp(-dt / 22)); v = v * .7 + (at - was) / dt * 1000 * .3;
-    } else if (mode === 'spin') { at += v * dt / 1000; v *= Math.exp(-dt / 380); if (Math.abs(v) < 1.5) { v = 0; mode = 'rest'; } want = at; } else v = 0;
+    } else if (mode === 'spin') { at += v * ease * dt / 1000; v *= Math.exp(-dt / 380); if (Math.abs(v) < 1.5) { v = 0; mode = 'rest'; } want = at; } else v = 0;
     if (at !== was) { place(); show(at); }
     let drew = false;
     if (film) { drew = film.show(((doy0 + at) % 365 + 365) % 365, v); if (drew && !shot) { shot = 1; box.classList.add('on'); pane.use(canvas, cat && catcv); ready(); } }
