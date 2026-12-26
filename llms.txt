@@ -13,13 +13,13 @@ Aplicația se instalează direct din Google Play: https://play.google.com/store/
 <!-- ghid:start -->
 ## Ghid (română)
 - [Ghid](https://ciclio.app/ghid/): răspunsuri scurte, cu sursa legală, despre termenele casei și ale mașinii
-- [Când expiră ITP-ul meu?](https://ciclio.app/ghid/cand-expira-itp/): Află data următorului ITP după categoria vehiculului, anul fabricației și data ultimului ITP.
+- [Calculator ITP: când expiră ITP-ul mașinii](https://ciclio.app/ghid/cand-expira-itp/): Află data următorului ITP după categoria vehiculului, anul fabricației și data ultimului ITP.
 - [Amendă pentru ITP expirat: ce riști](https://ciclio.app/ghid/amenda-itp-expirat/): Când ITP-ul expiră, înmatricularea mașinii se suspendă de drept, iar condusul ei se amendează cu 9–20 de puncte-amendă, adică 1.946,25–4.325 lei de la 1 iulie 2026.
-- [Asigurarea obligatorie a locuinței (PAD), pe scurt](https://ciclio.app/ghid/asigurare-locuinta-obligatorie-pad/): Asigurarea obligatorie a locuinței (PAD) e cerută prin lege pentru construcțiile cu destinație de locuință și acoperă doar cutremurul, alunecările de teren și inundațiile (Legea 260/2008, art. 3).
+- [Asigurare PAD obligatorie: cât costă și ce amendă riști](https://ciclio.app/ghid/asigurare-locuinta-obligatorie-pad/): Asigurarea obligatorie a locuinței (PAD) e cerută prin lege pentru construcțiile cu destinație de locuință și acoperă doar cutremurul, alunecările de teren și inundațiile (Legea 260/2008, art. 3).
 - [Cât costă rovinieta: tarife și termene](https://ciclio.app/ghid/cost-rovinieta/): Tarifele rovinietei se actualizează cu inflația de la 1 ianuarie 2027 (Ordinul MTI 888/2026); prețul la zi îl vezi pe etoll.ro.
-- [RCA expirat de o zi: ce riști](https://ciclio.app/ghid/rca-expirat/): Legea 132/2017 cere RCA valabil tot timpul, iar circulația fără el costă 1.000–2.000 lei, plus reținerea certificatului de înmatriculare (art. 37 alin. 9).
-- [Revizia centralei termice: e obligatorie?](https://ciclio.app/ghid/revizie-centrala-termica/): Prescripția tehnică ISCIR cere verificarea tehnică periodică a centralei de apartament (până la 400 kW) o dată la 2 ani, făcută de o firmă autorizată (PT A1-2010, art. 21).
-- [Verificarea instalației de gaz: la cât timp](https://ciclio.app/ghid/verificare-instalatie-gaz/): Instalația de gaze din locuință se verifică la cel mult 2 ani și se revizuiește la cel mult 10 ani, după procedura ANRE din Ordinul 179/2015, modificat prin Ordinul 96/2023.
+- [RCA expirat de o zi: amendă și ce riști](https://ciclio.app/ghid/rca-expirat/): Legea 132/2017 cere RCA valabil tot timpul, iar circulația fără el costă 1.000–2.000 lei, plus reținerea certificatului de înmatriculare (art. 37 alin. 9).
+- [Revizie centrală termică: e obligatorie și la cât timp?](https://ciclio.app/ghid/revizie-centrala-termica/): Prescripția tehnică ISCIR cere verificarea tehnică periodică a centralei de apartament (până la 400 kW) o dată la 2 ani, făcută de o firmă autorizată (PT A1-2010, art. 21).
+- [Verificare gaze la 2 ani, revizie la 10 ani: ce cere legea](https://ciclio.app/ghid/verificare-instalatie-gaz/): Instalația de gaze din locuință se verifică la cel mult 2 ani și se revizuiește la cel mult 10 ani, după procedura ANRE din Ordinul 179/2015, modificat prin Ordinul 96/2023.
 <!-- ghid:end -->
 
 ## English

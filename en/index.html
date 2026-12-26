@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ciclio — home, family and car deadlines, on time</title>
 <meta name="description" content="Home insurance, boiler service, ID card, the dog’s vaccine, car inspection and car insurance: your whole household’s deadlines, with reminders in time. No account, no ads, your data stays on your phone.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%234B61E0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='104' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M716 308A288 288 0 1 0 716 716'/%3E%3Cpath d='M392 524L488 616L664 432'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ciclio.app/en/">
 <link rel="alternate" hreflang="ro" href="https://ciclio.app/">
 <link rel="alternate" hreflang="en" href="https://ciclio.app/en/">
@@ -35,6 +36,12 @@
    "url": "https://ciclio.app/",
    "logo": "https://ciclio.app/email/logo-96.png",
    "email": "contact@ciclio.app",
+   "sameAs": [
+    "https://www.instagram.com/ciclio.app/",
+    "https://www.facebook.com/ciclioapp",
+    "https://www.tiktok.com/@ciclio.app",
+    "https://www.youtube.com/@ciclio"
+   ],
    "contactPoint": {
     "@type": "ContactPoint",
     "email": "contact@ciclio.app",
@@ -207,6 +214,7 @@ form .btn{grid-column:1/-1;justify-content:center}
 .end .row{display:flex;align-items:center;gap:28px;margin-top:28px}
 .end img{width:128px;background:#fff;border-radius:14px;padding:9px}
 .fine{font-size:16px!important}
+.pass a{display:inline-block;padding:10px 0;font-weight:600}
 @media (max-width:900px),(max-aspect-ratio:1/1){
  section,.step{width:auto;margin:0 20px}.cost{margin:0}
  .top{padding:14px 20px 8px}.top .en{margin-left:auto}.top{flex-wrap:wrap;gap:0}.menu{order:3;flex-basis:100%;margin:0 -7px}.menu a{padding:0 7px}
@@ -241,7 +249,7 @@ form .btn{grid-column:1/-1;justify-content:center}
 <a class="skip" href="#main">Skip to content</a>
 <div id="road" role="slider" tabindex="0" aria-label="Model: the year as a road around a house, with a signpost at every deadline. Turn it with the arrow keys." aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><div class="film" id="film"><picture><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="../img/an/tall.jpg"><img src="../img/an/big.jpg" alt="" fetchpriority="high"></picture><canvas id="year"></canvas><canvas id="cat"></canvas><svg id="pin" viewBox="0 0 58 74"><path d="M29 72C29 72 4 45 4 28a25 25 0 0 1 50 0c0 17-25 44-25 44z" fill="#ffcb47" stroke="#161c3f" stroke-width="3"/><path d="M19 28l7 7 14-15" fill="none" stroke="#161c3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <canvas id="glass" aria-hidden="true"></canvas><svg id="lines" aria-hidden="true"></svg>
-<header class="top"><a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#fff"/><g fill="none" stroke="#4B61E0" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"><path d="M716 308A288 288 0 1 0 716 716"/><path d="M392 524L488 616L664 432"/></g></svg>Ciclio</a><nav class="menu" aria-label="Pages"><a href="./" aria-current="page">Home</a><a href="../noutati/">What’s new</a><a href="../ghid/">Guide</a><a href="flote/">Fleets</a><a href="../feedback/">Feedback</a></nav><a class="en" id="en" href="../" hreflang="ro" lang="ro" aria-label="Română">RO</a></header>
+<header class="top"><a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#fff"/><g fill="none" stroke="#4B61E0" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"><path d="M716 308A288 288 0 1 0 716 716"/><path d="M392 524L488 616L664 432"/></g></svg>Ciclio</a><nav class="menu" aria-label="Pages"><a href="./" aria-current="page">Home</a><a href="../noutati/#en">What’s new</a><a href="../ghid/">Guide</a><a href="flote/">Fleets</a><a href="../feedback/?lang=en">Feedback</a></nav><a class="en" id="en" href="../" hreflang="ro" lang="ro" aria-label="Română">RO</a></header>
 <main id="main">
  <section class="hero" id="hero" data-at="start"><div class="say ride">
   <h1>Insurance, ID card, the cat’s vaccine. Ciclio reminds you in time.</h1>
@@ -271,7 +279,7 @@ form .btn{grid-column:1/-1;justify-content:center}
    <details><summary>Where is my data stored?</summary><p>On your phone. Without an account, your obligations, photos and details never reach us. With the optional account, only your own data is synced, so you have it on a second phone. We use no third-party analytics tools and do not track behaviour.</p></details>
    <details><summary>What does Ciclio do if the phone blocks notifications?</summary><p>Ciclio checks for itself the phone settings that can silently stop reminders: exact alarms, battery optimisation and permissions. You see from one screen what needs changing.</p></details>
    <details><summary>Which phones does it run on?</summary><p>Android for now. Install it straight from Google Play.</p></details></div></div></section>
- <section class="part end" data-at="start"><div id="last" class="ride"><h2>Start with the first deadline that comes to mind</h2><div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=app.ciclio">Install from Google Play</a><img src="../img/qr-play.svg" width="148" height="148" alt="QR code to Ciclio on Google Play"></div><p class="fine">The amounts were checked in October–December 2026 and change with the law. The deadlines on the road are an example.</p><footer class="fine links"><a href="../noutati/">What’s new</a> <a href="../confidentialitate/#en">Privacy policy</a> <a href="../termeni/#en">Terms</a> <a href="../stergere-cont/">Account deletion</a> <a href="flote/">Fleets</a> <a href="../feedback/">Feedback</a> <a href="mailto:contact@ciclio.app">contact@ciclio.app</a> <span>© 2026 Ciclio, Cret Catalin Flaviu</span></footer></div></section>
+ <section class="part end" data-at="start"><div id="last" class="ride"><h2>Start with the first deadline that comes to mind</h2><div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=app.ciclio">Install from Google Play</a><img src="../img/qr-play.svg" width="148" height="148" alt="QR code to Ciclio on Google Play"></div><p class="pass">Useful? <a id="share" href="https://wa.me/?text=Ciclio%20reminds%20you%20before%20your%20car%2C%20ID%20and%20home%20deadlines%20expire.%20Free%2C%20no%20account%2C%20on%20Android%3A%20https%3A%2F%2Fciclio.app%2Fen%2F" rel="noopener">Send it to a friend</a></p><p class="fine">The amounts were checked in October–December 2026 and change with the law. The deadlines on the road are an example.</p><footer class="fine links"><a href="../noutati/#en">What’s new</a> <a href="../confidentialitate/#en">Privacy policy</a> <a href="../termeni/#en">Terms</a> <a href="../stergere-cont/">Account deletion</a> <a href="flote/">Fleets</a> <a href="../feedback/?lang=en">Feedback</a> <a href="https://www.instagram.com/ciclio.app/" rel="noopener">Instagram</a> <a href="https://www.facebook.com/ciclioapp" rel="noopener">Facebook</a> <a href="https://www.tiktok.com/@ciclio.app" rel="noopener">TikTok</a> <a href="https://www.youtube.com/@ciclio" rel="noopener">YouTube</a> <a href="mailto:contact@ciclio.app">contact@ciclio.app</a> <span>© 2026 Ciclio, Cret Catalin Flaviu</span></footer></div></section>
 </main>
 <div class="lock" id="lock"><div id="notes"></div><div class="mine" id="mine" hidden><button type="button" class="x" id="done" aria-label="Close">×</button><b id="what" tabindex="-1"></b><ol id="plan"></ol><button type="button" id="again">Try another deadline</button></div></div>
 <button type="button" class="turn" id="back" aria-label="Previous deadline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="turn" id="next" aria-label="Next deadline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -282,6 +290,12 @@ form .btn{grid-column:1/-1;justify-content:center}
 <script type="module">
 document.getElementById('en').addEventListener('click', () => { try { localStorage.setItem('lang', 'ro'); } catch { /* storage blocked */ } });
 const $ = id => document.getElementById(id);
+// The phone's own share sheet; without one, the link opens WhatsApp.
+$('share').addEventListener('click', e => {
+  if (!navigator.share) return;
+  e.preventDefault();
+  navigator.share({ text: 'Ciclio reminds you before your car, ID and home deadlines expire. Free, no account, on Android: https://ciclio.app/en/' }).catch(() => { /* closed without sending */ });
+});
 
 const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const dayAt = n => new Date(start.getFullYear(), start.getMonth(), start.getDate() + n);

@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#4b61e0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3444ad" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%234B61E0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='104' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M716 308A288 288 0 1 0 716 716'/%3E%3Cpath d='M392 524L488 616L664 432'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../nav.css">
 <style>
 /* Anonymous feedback (DECISIONS.md, 2026-10-12). Drawn as an app deadline
@@ -432,7 +433,7 @@ footer { margin-top: 48px; display: flex; gap: 8px 20px; flex-wrap: wrap; font-s
   }
 
   var initial = fromLink === 'en' || fromLink === 'ro' ? fromLink
-    : saved === 'en' || (!saved && (navigator.language || 'ro').toLowerCase().indexOf('ro') !== 0) ? 'en' : 'ro';
+    : saved === 'en' ? 'en' : 'ro';
   setLang(initial);
 
   // The app opens the form at #catalog ("Can’t find it? Tell us") or, from a
